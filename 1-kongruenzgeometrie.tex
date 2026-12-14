@@ -573,6 +573,256 @@ indem man die «wenn»- und «dann»-Aussagen vertauscht.
 \subsubsection*{Kurzlösungen}
 \begin{enumerate}
   \item Diagonale einzeichnen und WSW benutzen.
-  \item Hähe einzeichnen und SsW benutzen.
+  \item Höhe einzeichnen und SsW benutzen.
   \item Gleichschenkliges Dreieck und Z-Winkel benutzen.
 \end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsection{Winkel rund um den Kreis}
+
+
+
+\begingroup
+\tikzset{kreispunkt/.style={circle,fill=blue!70!black,inner sep=1.5pt}}
+\noindent
+\begin{minipage}{0.64\linewidth}
+  Der \emph{Kreis} (genauer: die \emph{Kreislinie}) mit Mittelpunkt \(M\)
+  und Radius \(R\) ist die Menge aller Punkte, die von \(M\) den Abstand
+  \(R\) haben.
+
+  \medskip
+  Dank seiner hohen Symmetrie galt der Kreis schon immer als die perfekte
+  geometrische Figur und wurde bereits im Altertum eingehend studiert.
+  Lange beschäftigten sich die Denker von damals mit der Berechnung des
+  Flächeninhaltes eines Kreises und mit der Frage, ob man den Kreis mit
+  Zirkel und Lineal in ein flächengleiches Quadrat verwandeln kann.
+\end{minipage}\hfill
+\begin{minipage}{0.34\linewidth}
+  \centering
+  \begin{tikzpicture}
+    \draw (0,0) circle (2);
+    \node at (125:1.65) {\(k\)};
+    \draw[dashed] (0,0) node[kreispunkt,label=above:\(M\)] {}
+    -- node[below] {\(R\)} (-10:2);
+  \end{tikzpicture}
+\end{minipage}
+
+\medskip
+Aber Kreise haben auch im Zusammenhang mit Winkeln erstaunliche
+Eigenschaften. Sehr berühmt ist der folgende Satz, der vom griechischen
+Mathematiker Thales von Milet\footnote{Thales ist auch dafür bekannt,
+  dass er die Höhe der Cheops-Pyramiden bestimmen konnte und eine
+  Sonnenfinsternis vorausgesagt hatte, womit er angeblich einen Krieg
+  beendete.} (ca.~600~v.~Chr.) erstmals bewiesen wurde.
+
+\newcommand{\thalesfigur}[1]{%
+  \begin{tikzpicture}[scale=#1]
+    \coordinate (A) at (-2,0);
+    \coordinate (B) at (2,0);
+    \coordinate (C) at (130:2);
+    \draw (B) arc (0:180:2);
+    \filldraw[fill=orange!10,draw=orange!70!black,thick]
+    (A) -- (B) -- (C) -- cycle;
+    \filldraw[fill=green!15,draw=green!50!black]
+    (C) -- ++(245:.45) arc (245:335:.45) -- cycle;
+    \fill[green!50!black] (C) ++(290:.23) circle (1pt);
+    \foreach \p/\pos in {A/left,B/right,C/above left}
+    \node[kreispunkt,label=\pos:\(\p\)] at (\p) {};
+  \end{tikzpicture}}
+
+\begin{satz}{Satz von Thales}{thales}
+  Alle Winkel am Halbkreisbogen sind rechte Winkel.
+  \begin{center}
+    \thalesfigur{1.25}
+  \end{center}
+\end{satz}
+
+\noindent\textbf{Beweis:}
+
+\medskip
+\noindent\thalesfigur{2}
+
+\clearpage
+\noindent
+\begin{minipage}{0.46\linewidth}
+  \centering
+  \begin{tikzpicture}
+    \draw (0,0) circle (2.25);
+    \node[kreispunkt,label=left:\(M\)] at (0,0) {};
+    \coordinate (A) at (-3:2.25);
+    \coordinate (B) at (147:2.25);
+    \path (A) -- (B) coordinate[pos=-.23] (L) coordinate[pos=1.23] (R); \draw (L) -- (R);
+    \foreach \p in {A,B}
+    \node[kreispunkt,label=below right:\(\p\)] at (\p) {};
+  \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.51\linewidth}
+  Betrachtet man einen Kreis und eine Gerade, gibt es im Wesentlichen
+  drei Arten, wie sie zueinander stehen können.
+
+  \medskip
+  Eine Gerade, die keinen gemeinsamen Punkt mit dem Kreis hat, nennt man eine \emph{Passante}. Sie geht am Kreis vorbei.
+
+  \medskip
+  Eine Gerade, die einen gegebenen Kreis in zwei Punkten schneidet,
+  heisst \emph{Sekante} des Kreises. (Sekante = die Schneidende).
+\end{minipage}
+
+\vspace{1cm}
+\noindent
+\begin{minipage}{0.46\linewidth}
+  \centering
+  \begin{tikzpicture}[font=\small]
+    \draw (0,0) circle (2);
+    \node[kreispunkt,label=above right:\(M\)] at (0,0) {};
+    \coordinate (A) at (2,0);
+    \clip (-3.1,-2.6) rectangle (3.1,3.4);
+    \foreach \winkel/\name in {144/B,120/B_1,94/B_2,66/B_3,42/B_4,24/B_5}{
+        \draw[thin] (A) ++({\winkel/2-90}:2.4) --
+          (A) -- (\winkel:2) node[kreispunkt,label=above left:\(\name\)] {}
+          -- ++({\winkel/2+90}:4);
+      }
+    \draw[very thick] (2,-2.5) -- (2,3.4);
+    \node[kreispunkt,label=right:\(A\)] at (A) {};
+  \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{0.51\linewidth}
+  Wenn man von einer Sekante ausgeht und den einen Schnittpunkt \(B\)
+  mit dem Kreis entlang der Kreislinie in Richtung des anderen
+  Schnittpunktes \(A\) bewegt, entsteht im Grenzfall eine Gerade,
+  welche \emph{genau einen gemeinsamen Punkt} mit dem Kreis hat.
+  Diese Gerade nennen wir die \emph{Tangente} am Kreis mit
+  Berührungspunkt \(A\).
+
+  (Tangente = die Berührende)
+\end{minipage}
+
+\bigskip
+\begin{satz}[sidebyside,righthand width=5cm]{Radius und Tangente}{radius-tangente}
+  Der Radius durch den Berührungspunkt bildet mit der Tangente
+  einen rechten Winkel.
+  \tcblower
+  \centering
+  \begin{tikzpicture}[rotate=15,font=\small]
+    \draw (0,0) circle (1.65);
+    \draw (0,0) node[kreispunkt,label=above:\(M\)] {} -- (1.65,0)
+    node[kreispunkt,label=above right:\(B\)] {};
+    \draw (1.65,-2.1) -- (1.65,1.45) node[above] {Tangente};
+    \draw[green!50!black] (1.25,0) arc (180:270:.4);
+    \fill (1.5,-.15) circle (1pt);
+  \end{tikzpicture}
+\end{satz}
+
+\clearpage
+\noindent\textbf{Beweis:} Widerspruch!
+
+\vspace{1.5cm}
+\begin{tikzpicture}
+  \draw (0,0) circle (2.8);
+  \node[kreispunkt,label=above right:\(M\)] at (0,0) {};
+  \node[kreispunkt,label=above right:\(B\)] at (2.8,0) {};
+\end{tikzpicture}
+
+\vfill
+\begin{ueb}{Winkel am Kreis}{winkel-am-kreis}
+  Berechnen Sie den Winkel \(x\).
+
+  \medskip
+  \centering
+  \tikzset{every picture/.style={font=\small,baseline=(current bounding box.south)}}
+  \begin{tikzpicture}
+    \node at (-2,2.4) {a)};
+    \coordinate (A) at (-2,0);
+    \coordinate (B) at (56:2);
+    \coordinate (C) at (124:2);
+    \draw (A) arc (180:48:2);
+    \draw[thick] (C) -- (A) -- (B) -- (0,0) -- (C)
+    -- (2.2,{2*sin(56)}) node[right] {\(p\)};
+    \draw[thick] (A) -- (2.2,0) node[right] {\(q\)};
+    \node at (2,.86) {\(p\parallel q\)};
+    \draw (A) ++(1.2,0) arc (0:28:1.2);
+    \path (A) ++(14:.82) node {\(28^\circ\)};
+    \coordinate (O) at (0,0);\coordinate (S) at (intersection of A--B and C--O);
+    \filldraw[fill=white] (O) circle (1.5pt);
+    \draw (S) ++(-56:.55) arc (-56:28:.55);
+    \path (S) ++(-14:.34) node {\(x\)};
+  \end{tikzpicture}\hspace{1cm}
+  \begin{tikzpicture}
+    \node at (-2,2.4) {b)};
+    \coordinate (P) at (-1,{1/tan(22)});
+    \draw (2,0) arc (0:180:2);
+    \draw (P) ++(242:{1/sin(22)}) arc (242:298:{1/sin(22)});
+    \draw[thick] (-2,0) -- (P) -- (0,0) (-2,0) -- (2,0)
+    -- (136:2) (112:2) -- (2,0);
+    \draw (P) ++(248:.95) arc (248:292:.95);
+    \path (P) ++(0,-.7) node {\(44^\circ\)};
+    \draw (2,0) ++(146:1.15) arc (146:158:1.15);
+    \path (2,0) ++(152:.9) node {\(x\)};
+    \foreach \p in {(P),(0,0)} \filldraw[fill=white] \p circle (1.5pt);
+  \end{tikzpicture}
+
+  \medskip
+  \begin{tikzpicture}
+    \node at (-2.3,2.6) {c)};
+    \coordinate (A) at ({-1.4*sqrt(3)},0);
+    \coordinate (M) at (0,1.4);
+    \draw (M) circle (1.4);
+    \draw[thick] (A) -- (2,0) node[below left] {Tangente}
+    (A) -- (M) -- ++(30:1.4) -- (0,0) -- (M);
+    \filldraw[fill=white] (M) circle (1.5pt);
+    \draw (A) ++(.85,0) arc (0:30:.85) (1.32,0) arc (0:60:1.32);
+    \path (A) ++(15:.59) node {\(x\)};
+    \node[font=\scriptsize] at (.77,.19) {\(x+40^\circ\)};
+  \end{tikzpicture}\hspace{.7cm}
+  \begin{tikzpicture}
+    \node at (-2.6,2.6) {d)};
+    \coordinate (C) at (130:2);
+    \coordinate (S) at (65:{2*cos(65)});
+    \draw (2,0) arc (0:180:2);
+    \draw[thick] (-3,0) -- (2.5,0) node[right] {\(q\)}
+    (-2,0) -- (C) -- (2,0) (0,0) -- (S)
+    (-2.1,{sin(130)}) -- (2.5,{sin(130)}) node[right] {\(p\)};
+    \node at (2,1.65) {\(p\parallel q\)};
+    \filldraw[fill=white] (0,0) circle (2pt);
+    \draw (-2,0) ++(65:.79) arc (65:180:.79);
+    \path (-2,0) ++(126:.5) node {\(115^\circ\)};
+    \draw (S) ++(245:.31) arc (245:335:.31)
+    (S) ++(-25:.84) arc (-25:0:.84);
+    \fill (S) ++(290:.16) circle (1pt);
+    \path (S) ++(-12.5:.59) node {\(x\)};
+  \end{tikzpicture}
+\end{ueb}
+\endgroup
+
+\clearpage
+\subsubsection*{Kurzlösungen}
+\begin{enumerate}[label=\alph*)]
+  \item \(84^\circ\)
+  \item \(12^\circ\)
+  \item \(10^\circ\)
+  \item \(25^\circ\)
+\end{enumerate}
+
