@@ -1,0 +1,1237 @@
+\section{Ähnlichkeit}
+\subsection{Die zentrische Streckung}
+Als wir die Kongruenz von Figuren behandelt haben, haben wir bereits Abbildungen der Ebene kennengelernt. Wie die Verschiebung, Drehung und Achsenspiegelung ordnet auch die zentrische Streckung jedem Punkt der Zeichenebene einen Bildpunkt zu.
+\begin{definition}{Zentrische Streckung}{zentrische-streckung}
+    Die \emph{zentrische Streckung} mit Zentrum \(S\) und
+    Streckungsfaktor \(k>0\) ist folgendermassen definiert:
+    Der Bildpunkt \(P'\) von \(P\ne S\) ist der Punkt auf dem Strahl
+    \(SP\) mit der Eigenschaft, dass
+    \[
+        \overline{SP'}=k\cdot\overline{SP}.
+    \]
+    Das Zentrum \(S\) wird auf sich selbst abgebildet.
+\end{definition}
+
+\begin{bsp}{Zentrische Streckung eines Dreiecks}{streckung-dreieck}
+    Die Abbildung zeigt das Bild des Dreiecks \(ABC\) unter der zentrischen
+    Streckung mit Zentrum \(S\) und Streckungsfaktor \(k=2\).
+
+    \begin{center}
+        \begin{tikzpicture}
+            \coordinate (S) at (0,0);
+            \coordinate (A) at (1.85,2);
+            \coordinate (B) at (2.65,-1.35);
+            \coordinate (C) at (5.5,-0.45);
+            \foreach \P in {A,B,C}{
+                    \coordinate (\P') at (barycentric cs:S=-1,\P=2);
+                }
+            \draw[thick,fill=gray!12] (A) -- (B) -- (C) -- cycle;
+            \draw[blue!65!black,thick,fill=blue!10,fill opacity=.7]
+            (A') -- (B') -- (C') -- cycle;
+            \foreach \P in {A,B,C}{
+                    \draw[gray,dashed] (S) -- (\P');
+                }
+            \fill (S) circle (1.5pt) node[left] {\(S\)};
+            \foreach \P/\pos in {A/above left,B/below,C/below right}{
+                    \fill (\P) circle (1.5pt) node[\pos] {\(\P\)};
+                    \fill[blue!65!black] (\P') circle (1.5pt) node[\pos] {\(\P'\)};
+                }
+        \end{tikzpicture}
+    \end{center}
+
+    % Die Punkte \(A\), \(B\) und \(C\) sind die Mittelpunkte der Strecken
+    % \(SA'\), \(SB'\) bzw. \(SC'\). Das Bild ist das Dreieck \(A'B'C'\).
+\end{bsp}
+
+\begin{ueb}{}{}
+    Bestimme das Streckzentrum \(S\) und errate den Streckfaktor \(k\).
+
+    \begin{minipage}{\linewidth}
+        \hfill
+        \begin{tikzpicture}[scale=2, thick, , rotate=-30]
+
+            % Farben definieren
+            \definecolor{mygold}{RGB}{200,140,0}
+            \definecolor{myred}{RGB}{200,0,50}
+
+            % Mittelpunkt / Zentrum
+            \coordinate (S) at (0,0);
+
+            % Urbild-Dreieck (nah an S)
+            \coordinate (A) at (0.4,0.6);
+            \coordinate (B) at (0.6,0.4);
+            \coordinate (C) at (0.45,0.2);
+
+            % Maßstab
+            \def\k{3}
+
+            % Bildpunkte (entlang der Strahlen, skaliert)
+            \coordinate (A') at (barycentric cs:S={1-\k},A=\k);
+            \coordinate (B') at (barycentric cs:S={1-\k},B=\k);
+            \coordinate (C') at (barycentric cs:S={1-\k},C=\k);
+
+            % Urbilddreieck
+            \draw[mygold, thick] (A) -- (B) -- (C) -- cycle;
+
+            % Bilddreieck
+            \draw[myred, thick] (A') -- (B') -- (C') -- cycle;
+
+        \end{tikzpicture}
+    \end{minipage}
+\end{ueb}
+\vspace{5mm}
+\newpage
+\begin{satz}{Bild einer Geraden bei der zentrischen Streckung}{streckung-geraden}
+    Eine zentrische Streckung bildet eine Gerade \(g\) auf eine zu ihr parallelen Gerade \(g'\) ab.
+\end{satz}
+
+
+\begingroup
+\colorlet{rosa}{magenta!70!red}
+\colorlet{gruen}{green!50!black}
+\textbf{Beweis:}
+Wir wählen zwei
+verschiedene Punkte \(P,Q\) auf \(g\) und bezeichnen ihre Bildpunkte mit
+\(P',Q'\). Wir wollen zeigen, dass die Gerade \(g'=P'Q'\) parallel zu \(g\) ist.
+
+\begin{center}
+    \begin{tikzpicture}[line cap=round,line join=round,scale=.92]
+        \coordinate (S) at (0,0);
+        \coordinate (P) at (2.544,3.392);
+        \coordinate (Q) at (4.788,.532);
+        \foreach \P in {P,Q}{
+                \coordinate (\P') at (barycentric cs:S=-.5,\P=1.5);
+            }
+        \fill[rosa,opacity=.18] (S) -- (Q) -- (P') -- cycle;
+        \fill[gruen,opacity=.18] (S) -- (Q') -- (P) -- cycle;
+        \draw (4.35,5.8) -- (S) -- (8.1,.9);
+        \foreach \P/\Q/\name in {P/Q/g,P'/Q'/g'}{
+                \draw[dashed] ([shift={(128.12:.95)}]\P) -- (\P) -- (\Q)
+                -- ++(-51.88:1.65) node[right] {\(\name\)};
+            }
+        % Lotfusspunkte der vier Höhen
+        \coordinate (X) at (2.2055,3.8235);
+        \coordinate (Y) at (5.568,-.462);
+        \coordinate (H1) at (1.979,2.639);
+        \coordinate (H2) at (2.885,.321);
+        \draw[blue,thick] (X) -- node[above left] {\(x\)} (P');
+        \draw[blue,thick] (Y) -- node[below right] {\(y\)} (Q');
+        \draw[rosa,thick] (H1) -- node[above ] {\(h_1\)} (Q);
+        \draw[gruen,thick] (H2) -- node[below left] {\(h_2\)} (P);
+        \foreach \F/\winkel/\farbe in {X/-51.88/blue,Y/38.12/blue,
+                H1/-126.87/rosa,H2/6.34/gruen}{
+                \begin{scope}[shift={(\F)},rotate=\winkel,color=\farbe]
+                    \draw (0:.35) arc (0:90:.35);
+                    \fill (45:.2) circle (.8pt);
+                \end{scope}
+            }
+        \foreach \P/\pos in {S/above left,P/left,Q/below left,P'/right,Q'/above right}{
+                \fill (\P) circle (1.5pt) node[\pos] {\(\P\)};
+            }
+    \end{tikzpicture}
+\end{center}
+
+% Die Punkte \(P'\) und \(Q'\) liegen auf derselben Seite von \(g\).
+% Es genügt also zu zeigen, dass ihre Abstände
+% \(x=d(g,P')\) und \(y=d(g,Q')\) gleich sind.
+
+% Wir bezeichnen den Flächeninhalt des Dreiecks \(SQP\) mit \(A_{SQP}\).
+% Die Dreiecke \(SQP'\) und \(SQP\) haben die gemeinsame Höhe
+% \(\textcolor{rosa}{h_1}\), die Dreiecke \(SQ'P\) und \(SQP\) die
+% gemeinsame Höhe \(\textcolor{gruen}{h_2}\). Daher gilt
+Für die Flächeninhalte der Dreiecke \(\textcolor{rosa}{SQP'}\) und \(\textcolor{gruen}{SQ'P} \) gilt:
+\begin{align*}
+    \textcolor{rosa}{A_{SQP'}}  & = \tfrac12\,\overline{SP'}\cdot h_1
+    = k\cdot\tfrac12\,\overline{SP}\cdot h_1 = k\cdot A_{SQP},        \\
+    \textcolor{gruen}{A_{SQ'P}} & = \tfrac12\,\overline{SQ'}\cdot h_2
+    = k\cdot\tfrac12\,\overline{SQ}\cdot h_2 = k\cdot A_{SQP}.
+\end{align*}
+Die beiden eingefärbten Dreiecke haben also denselben Flächeninhalt.
+Ziehen wir auf beiden Seiten den Flächeninhalt des Dreiecks \(SQP\) ab,
+so erhalten wir
+\begin{align*}
+    \textcolor{rosa}{A_{SQP'}}-A_{SQP}
+                                   & = \textcolor{gruen}{A_{SQ'P}}-A_{SQP} \\
+    A_{PQP'}                       & = A_{PQQ'}                            \\
+    \tfrac12\,\overline{PQ}\cdot x & = \tfrac12\,\overline{PQ}\cdot y      \\
+    x                              & = y.
+\end{align*}
+Damit ist \(g\parallel g'\). \hfill\(\square\)
+%  Für \(0<k<1\) folgt dies aus der
+% Umkehrabbildung mit Faktor \(1/k>1\).
+
+% Halten wir \(P\) fest und lassen \(Q\) auf \(g\) variieren, so liegen
+% alle Bildpunkte auf der Parallelen durch \(P'\). Die Umkehrabbildung
+% führt ebenso jeden Punkt dieser Parallelen auf \(g\) zurück.
+% Somit ist die ganze Gerade \(g'\) das Bild von \(g\).
+
+% Für \(k=1\) bleibt jeder Punkt fest. Jede Gerade durch \(S\) wird
+% auf sich selbst abgebildet. 
+\endgroup
+
+\newpage
+\begin{satz}{Streckenlängen bei der zentrischen Streckung}{streckung-laengen}
+    Eine zentrische Streckung mit Streckungsfaktor \(k>0\) multipliziert
+    jede Streckenlänge mit \(k\). Sind \(P'\) und \(Q'\) die Bildpunkte
+    von \(P\) und \(Q\), so gilt
+    \[
+        \overline{P'Q'}=k\cdot\overline{PQ}.
+    \]
+\end{satz}
+
+\textbf{Beweis:}
+% Sei zunächst \(k>1\) und \(S\) liege ausserhalb der Geraden \(PQ\).
+% Wir verbinden \(P\) mit \(Q'\).
+\begingroup
+\colorlet{rosa}{magenta!70!red}
+\colorlet{gruen}{green!50!black}
+\begin{center}
+    \begin{tikzpicture}[scale=.88,line cap=round,line join=round,font=\small]
+        \foreach \bild in {1,0}{
+                \begin{scope}[xshift={(1-\bild)*9cm}]
+                    \coordinate (S) at (0,0);
+                    \coordinate (P) at (2.544,3.392);
+                    \coordinate (Q) at (4.788,.532);
+                    \foreach \V in {P,Q}{
+                            \coordinate (\V') at (barycentric cs:S=-.5,\V=1.5);
+                        }
+                    \fill[rosa!18] (P) -- (P') -- (Q') -- cycle;
+                    \ifnum\bild=0
+                        \fill[gruen!20] (P) -- (Q) -- (Q') -- cycle;
+                    \else
+                        \fill[blue!10] (S) -- (P) -- (Q') -- cycle;
+                        \fill[gruen!25] (P) -- (Q) -- (Q') -- cycle;
+                    \fi
+                    \draw (4.2,5.6) -- (S) -- (7.83,.87);
+                    \draw (P) -- (Q) (P') -- (Q') (P) -- (Q');
+                    \ifnum\bild=0
+                        \draw[dashed] (Q) -- ++(-51.88:1.55);
+                        \coordinate (X) at (4.152,4.653);
+                        \coordinate (Y) at (5.568,-.462);
+                        \draw[blue,thick] (P) -- node[above left=5pt] {\(h\)} (X);
+                        \draw[blue,thick] (Y) -- node[below right] {\(h\)} (Q');
+                        \def\lote{X/218.12/blue,Y/38.12/blue}
+                    \else
+                        \draw[blue!65!black,thick,dashed] (S) -- (P) -- (Q') -- cycle;
+                        \coordinate (H1) at (2.96838,3.95784);
+                        \coordinate (H2) at (2.885,.321);
+                        \draw[rosa,thick] (H1) -- node[above right] {\(h_1\)} (Q');
+                        \draw[gruen,thick] (H2) -- node[left] {\(h_2\)} (P);
+                        \def\lote{H1/-126.87/rosa,H2/6.34/gruen}
+                    \fi
+                    \foreach \F/\winkel/\farbe in \lote {
+                        \begin{scope}[shift={(\F)},rotate=\winkel,color=\farbe]
+                            \draw (0:.29) arc (0:90:.29);
+                            \fill (45:.16) circle (.8pt);
+                        \end{scope}
+                    }
+                    \foreach \V/\pos in {S/above left,P/left,Q/below left,P'/right,Q'/above right}{
+                            \fill (\V) circle (1.5pt) node[\pos] {\(\V\)};
+                        }
+                \end{scope}
+            }
+    \end{tikzpicture}
+\end{center}
+Wie im Beweis von \Cref{satz:streckung-geraden} vergleichen wir
+Dreiecke mit gleicher Höhe (linke Skizze). Da die jeweilige Grundseite
+mit \(k\) multipliziert wird, gilt
+\begin{align*}
+    A_{SPQ'}  & = k\cdot A_{SPQ}  &  & \text{(gemeinsame Höhe \(\textcolor{gruen}{h_2}\))}, \\
+    A_{SP'Q'} & = k\cdot A_{SPQ'} &  & \text{(gemeinsame Höhe \(\textcolor{rosa}{h_1}\))}.
+\end{align*}
+Ziehen wir vom grossen Dreieck \(SP'Q'\) das blau umrandete Dreieck
+\(SPQ'\) ab, so bleibt das rosa Dreieck übrig. Damit erhalten wir
+\begin{align*}
+    \textcolor{rosa}{A_{PP'Q'}}
+     & = A_{SP'Q'}-A_{SPQ'}                 \\
+     & = k\cdot A_{SPQ'}-k\cdot A_{SPQ}     \\
+     & = k\cdot\bigl(A_{SPQ'}-A_{SPQ}\bigr) \\
+     & = k\cdot\textcolor{gruen}{A_{PQQ'}}.
+\end{align*}
+Im letzten Schritt haben wir vom blau umrandeten Dreieck \(SPQ'\)
+das Dreieck \(SPQ\) abgezogen. Übrig bleibt das grüne Dreieck.
+
+Wegen \(PQ\parallel P'Q'\) haben das rosa und das grüne Dreieck
+dieselbe Höhe \(\textcolor{blue}{h}\) (rechte Skizze). Somit gilt
+\[
+    \tfrac12\cdot\overline{P'Q'}\cdot h
+    =k\cdot\tfrac12\cdot\overline{PQ}\cdot h.
+\]
+Wir verdoppeln beide Seiten und teilen durch \(h\). Damit folgt
+\[
+    {\overline{P'Q'}=k\cdot\overline{PQ}.}
+\]
+\hfill\(\square\)
+% Für \(0<k<1\) folgt die Aussage aus der Umkehrabbildung mit Faktor
+% \(1/k\). Für \(k=1\) bleibt jeder Punkt fest. Liegt \(S\) auf der
+% Geraden \(PQ\), so ergibt sich die Streckenlänge durch Addition oder
+% Subtraktion der Abstände von \(S\), die beide mit \(k\) multipliziert
+% werden. \hfill\(\square\)
+\endgroup
+
+
+\begin{satz}{Winkeltreue der zentrischen Streckung}{streckung-winkel}
+    Bei einer zentrischen Streckung bleiben die Winkelgrössen erhalten.
+    Sind \(A'\), \(B'\) und \(C'\) die Bildpunkte von \(A\), \(B\) und \(C\),
+    so gilt
+    \[
+        \angle A'B'C'=\angle ABC.
+    \]
+\end{satz}
+\textbf{Beweis:}
+% \textbf{Beweis:} Ist \(B=S\), so wird jeder Schenkel auf sich selbst
+% abgebildet. Für \(B\ne S\) verschieben wir den Winkel \(\angle ABC\) so, dass
+% sein Scheitel \(B\) auf \(B'\) zu liegen kommt. Bei dieser Verschiebung
+% bleibt die Winkelgrösse erhalten.
+
+\begin{center}
+    \begin{tikzpicture}[line cap=round,>=Stealth]
+        \coordinate (S) at (0,0);
+        \coordinate (B) at (4,0);
+        \coordinate (A) at (3,2);
+        \coordinate (C) at (5,2);
+        \foreach \P in {A,B,C}{
+                \coordinate (\P') at (barycentric cs:S=-1,\P=2);
+                \draw[gray,dashed] (S) -- (\P');
+            }
+        \foreach \V/\winkel in {B/\alpha,B'/\alpha'}{
+                \begin{scope}[shift={(\V)}]
+                    \filldraw[draw=green!45!black,fill=green!15]
+                    (0,0) -- (63.435:.85) arc (63.435:116.565:.85) -- cycle;
+                    \node at (0,.51) {\(\winkel\)};
+                \end{scope}
+            }
+        \draw[thick] (A) -- (B) -- (C);
+        \draw[blue!65!black,very thick] (A') -- (B') -- (C');
+        % Position der beiden Schenkel nach der Verschiebung um BB'
+        \draw[orange!85!black,very thick,dashed]
+        (7,2) -- (B') -- (9,2);
+        % \draw[orange!85!black,thick,->] (B) -- node[below] {Verschiebung} (B');
+        \foreach \P/\pos in {S/below,B/below,B'/below,A/above left,C/below right,
+                A'/above,C'/above}{
+                \fill (\P) circle (1.5pt) node[\pos] {\(\P\)};
+            }
+    \end{tikzpicture}
+
+    % {\small Die orange gestrichelten Strecken zeigen, wo \(BA\) und \(BC\)
+    %     nach der Verschiebung liegen.}
+\end{center}
+\karofeld{5}
+
+
+% Nach \Cref{satz:streckung-geraden} ist \(B'A'\parallel BA\).
+% Liegt \(A\) ausserhalb der Geraden \(SB\), so liegen \(A\) und \(A'\)
+% auf derselben Seite dieser Geraden, da sie auf demselben Strahl von
+% \(S\) aus liegen. Die Strahlen \(BA\) und \(B'A'\) sind somit gleich
+% gerichtet. Das gilt auch für \(A\) auf \(SB\), da die Streckung mit
+% \(k>0\) die Reihenfolge der Punkte auf dieser Geraden erhält.
+% Der verschobene Strahl \(BA\) fällt also mit dem Strahl \(B'A'\) zusammen.
+
+% Ebenso fällt der verschobene Strahl \(BC\) mit \(B'C'\) zusammen.
+% Damit deckt sich der verschobene Winkel mit \(\angle A'B'C'\).
+% \hfill\(\square\)
+
+\clearpage
+\begin{bsp}{Fehlende Streckenlängen}{streckung-fehlende-laengen}
+    Eine zentrische Streckung mit Zentrum \(S\) bildet \(A\) auf \(A'\)
+    und \(B\) auf \(B'\) ab. Gegeben sind
+    \[
+        \overline{SA}=4\,\mathrm{cm},\qquad
+        \overline{AA'}=6\,\mathrm{cm},\qquad
+        \overline{AB}=5\,\mathrm{cm},\qquad
+        \overline{SB'}=15\,\mathrm{cm}.
+    \]
+    Bestimmen Sie den Streckfaktor \(k\) und berechnen Sie die Längen
+    der Strecken \(SA'\), \(SB\), \(BB'\) und \(A'B'\).
+
+    \begin{center}
+        \begin{tikzpicture}[scale=.72,line join=round]
+            \coordinate (S) at (0,0);
+            \coordinate (A) at (4,0);
+            \coordinate (B) at (3.375,{sqrt(36-3.375^2)});
+            \foreach \P in {A,B}{
+                    \coordinate (\P') at (barycentric cs:S=-1.5,\P=2.5);
+                }
+            \draw (S) -- node[below] {\(4\,\mathrm{cm}\)} (A)
+            -- node[below] {\(6\,\mathrm{cm}\)} (A');
+            \draw (S) -- (B');
+            \draw[orange!80!black,very thick] (A) -- node[right] {\(5\,\mathrm{cm}\)} (B);
+            \draw[blue!70!black,very thick] (A') -- (B');
+            \begin{scope}[rotate={acos(3.375/6)}]
+                \draw[thin] (0,0) -- (0,1.4) (15,0) -- (15,1.4);
+                \draw[<->,>=Stealth] (0,1.2) -- node[above,rotate={acos(3.375/6)}] {\(15\,\mathrm{cm}\)} (15,1.2);
+            \end{scope}
+            \foreach \P/\pos in {S/below left,A/below,B/left,A'/below,B'/above right}{
+                    \fill (\P) circle (1.6pt) node[\pos] {\(\P\)};
+                }
+        \end{tikzpicture}
+    \end{center}
+    \karofeld{8}
+\end{bsp}
+\clearpage
+
+\begingroup
+\tikzset{
+    urbild/.style={very thick,orange!80!black},
+    bild/.style={very thick,blue!70!black},
+    mass/.style={<->,>=Stealth,thin},
+    skizze/.style={font=\small,line cap=round,line join=round}
+}
+\begin{ueb}{Zentrische Streckung}{streckung-aufgaben}
+    \begin{enumerate}
+        \item In jeder Skizze bildet eine zentrische Streckung
+              mit Zentrum \(S\) das Dreieck \(SPQ\) auf das Dreieck \(SP'Q'\) ab.
+              Die \textcolor{orange!80!black}{orange Strecke \(PQ\)} wird dabei auf die
+              \textcolor{blue!70!black}{blaue Strecke \(P'Q'\)} abgebildet.
+              Bestimmen Sie jeweils zuerst den Streckfaktor \(k\).
+              Alle Längen sind in cm angegeben.
+
+              \begin{enumerate}
+                  \item\label{aufg:streckung-seiten}
+                        \begin{minipage}[t]{.43\linewidth}
+                            Berechnen Sie die Längen \(a=\overline{SP}\)
+                            und \(b=\overline{QQ'}\).
+                        \end{minipage}\hfill
+                        \begin{minipage}{.55\linewidth}
+                            \centering
+                            \begin{tikzpicture}[skizze]
+                                \coordinate (S) at (0,0);
+                                \coordinate (P) at (2.85,{.15*sqrt(39)});
+                                \coordinate (Q) at (3.6,0);
+                                \coordinate (P') at (barycentric cs:S=-.75,P=1.75);
+                                \coordinate (Q') at (6.3,0);
+                                \draw (P') -- (P) -- node[above] {\(a\)} (S)
+                                -- node[below] {24} (Q) -- node[below] {\(b\)} (Q');
+                                \draw[urbild] (P) -- node[right] {8} (Q);
+                                \draw[bild] (P') -- node[right] {14} (Q');
+                                \draw[thin] (S) -- ++(0,.94) (P') -- ++(0,.94);
+                                \draw[mass] (0,.83) -- node[fill=blue!5] {35} ([yshift=.83cm]P');
+                                \foreach \V/\pos in {S/left,P/above,Q/below,P'/right,Q'/below}{
+                                        \fill (\V) circle (1.3pt) node[\pos] {\(\V\)};
+                                    }
+                            \end{tikzpicture}
+                        \end{minipage}
+
+                  \item\label{aufg:streckung-trapez}
+                        \begin{minipage}[t]{.43\linewidth}
+                            Berechnen Sie den Flächeninhalt \(A\) des gefärbten
+                            Trapezes \(PP'Q'Q\).
+                        \end{minipage}\hfill
+                        \begin{minipage}{.55\linewidth}
+                            \centering
+                            \begin{tikzpicture}[skizze]
+                                \coordinate (S) at (0,0);
+                                \coordinate (P) at (3.6,0);
+                                \coordinate (P') at (6,0);
+                                \coordinate (Q) at (3.6,-1.5);
+                                \coordinate (Q') at (6,-2.5);
+                                \fill[blue!15] (P) -- (P') -- (Q') -- (Q) -- cycle;
+                                \draw (P') -- (S) -- (Q');
+                                \draw[urbild] (P) -- node[left] {30} (Q);
+                                \draw[bild] (P') -- (Q');
+                                \foreach \V in {P,P'}{
+                                        \draw (\V) ++(180:.34) arc (180:270:.34);
+                                        \fill (\V) ++(225:.19) circle (.85pt);
+                                    }
+                                \draw[thin] (S) -- ++(0,.94) (P') -- ++(0,.94) (P) -- ++(0,.5);
+                                \draw[mass] (0,.83) -- node[fill=blue!5] {120} (6,.83);
+                                \draw[mass] (3.6,.38) -- node[fill=blue!5] {48} (6,.38);
+                                \node at (4.8,-.95) {\(A\)};
+                                \foreach \V/\pos in {S/left,P/above left,P'/right,Q/below,Q'/below}{
+                                        \fill (\V) circle (1.3pt) node[\pos] {\(\V\)};
+                                    }
+                            \end{tikzpicture}
+                        \end{minipage}
+
+                  \item\label{aufg:streckung-laenge}
+                        \begin{minipage}[t]{.43\linewidth}
+                            Berechnen Sie die Länge \(x\) der Strecke \(PP'\).
+                        \end{minipage}\hfill
+                        \begin{minipage}{.55\linewidth}
+                            \centering
+                            \begin{tikzpicture}[skizze]
+                                \coordinate (S) at (0,0);
+                                \coordinate (P) at (3.6,0);
+                                \coordinate (Q) at (3.6,2.7);
+                                \coordinate (P') at (4.8,0);
+                                \coordinate (Q') at (4.8,3.6);
+                                \draw (P') -- (S) -- (Q) -- (Q');
+                                \draw[thin] (S) -- ++(-.48,.64) (Q) -- ++(-.48,.64);
+                                \draw[mass] ([shift={(-.39,.52)}]S)
+                                    -- node[fill=blue!5,sloped] {45} ([shift={(-.39,.52)}]Q);
+                                \draw[urbild] (P) -- node[left] {27} (Q);
+                                \draw[bild] (P') -- node[right] {36} (Q');
+                                \foreach \V in {P,P'}{
+                                        \draw (\V) ++(90:.34) arc (90:180:.34);
+                                        \fill (\V) ++(135:.19) circle (.85pt);
+                                    }
+                                \path (P) -- node[below] {\(x\)} (P');
+                                \foreach \V/\pos in {S/below,P/below,P'/below,Q/right,Q'/above}{
+                                        \fill (\V) circle (1.3pt) node[\pos] {\(\V\)};
+                                    }
+                            \end{tikzpicture}
+                        \end{minipage}
+
+              \end{enumerate}
+
+        \item\label{aufg:streckung-dreieck} Eine zentrische Streckung mit Zentrum \(C\)
+              bildet \(B\) auf \(A\) und \(D\) auf \(E\) ab.
+
+              \begin{minipage}{.43\linewidth}
+                  Gegeben sind \(\overline{BD}=4.5\,\mathrm{cm}\),
+                  \(\overline{DE}=5.4\,\mathrm{cm}\) und \(\angle AEC=60^\circ\).
+
+                  \medskip
+                  Bestimmen Sie den Streckfaktor \(k\) und die Längen der vier
+                  Strecken \(CD\), \(BC\), \(AE\) und \(AB\).
+              \end{minipage}\hfill
+              \begin{minipage}{.55\linewidth}
+                  \centering
+                  \begin{tikzpicture}[skizze]
+                      \coordinate (A) at (0,0);
+                      \coordinate (E) at (0,3.2);
+                      \coordinate (B) at ({1.2*sqrt(3)},0);
+                      \coordinate (D) at ({1.2*sqrt(3)},2);
+                      \coordinate (C) at ({3.2*sqrt(3)},0);
+                      \draw (A) -- (C) -- (D) -- node[above right] {\(5.4\)} (E);
+                      \draw[urbild] (B) -- node[right] {\(4.5\)} (D);
+                      \draw[bild] (A) -- (E);
+                      \foreach \V in {A,B}{
+                              \draw (\V) ++(0:.34) arc (0:90:.34);
+                              \fill (\V) ++(45:.19) circle (.85pt);
+                          }
+                      \draw (E) ++(0,-.56) arc (-90:-30:.56);
+                      \path (E) ++(-60:.95) node {\(60^\circ\)};
+                      \foreach \V/\pos in {A/below,B/below,C/below,D/above right,E/above}{
+                              \fill (\V) circle (1.3pt) node[\pos] {\(\V\)};
+                          }
+                  \end{tikzpicture}
+              \end{minipage}
+    \end{enumerate}
+\end{ueb}
+\endgroup
+
+
+\clearpage
+\subsubsection*{Lösungen}
+
+\begin{enumerate}
+    \item \begin{enumerate}
+              \item \(k=\frac74\), \(\quad a=20\,\mathrm{cm}\), \(\quad b=18\,\mathrm{cm}\)
+              \item \(k=\frac53\), \(\quad A=1920\,\mathrm{cm}^2\)
+              \item \(k=\frac43\), \(\quad x=12\,\mathrm{cm}\)
+          \end{enumerate}
+    \item \(k=1.6\), \(\quad \overline{CD}=9\,\mathrm{cm}\),
+          \(\quad \overline{BC}=4.5\sqrt{3}\,\mathrm{cm}\approx7.79\,\mathrm{cm}\),\\
+          \(\overline{AE}=7.2\,\mathrm{cm}\),
+          \(\quad \overline{AB}=2.7\sqrt{3}\,\mathrm{cm}\approx4.68\,\mathrm{cm}\)
+\end{enumerate}
+
+
+
+\clearpage
+\begin{ueb}{Flächeninhalt, Volumen}{streckung-vertiefung}
+    \newcommand{\beweisluecke}[1]{\rule[-.5ex]{#1cm}{.4pt}}
+    \begin{enumerate}
+        \item \textbf{Wie verändert sich der Flächeninhalt?}
+              \begin{enumerate}
+                  \item Ein Dreieck mit dem Flächeninhalt \(12\,\mathrm{cm}^2\)
+                        wird vom Zentrum \(S\) aus mit dem Faktor \(3\) gestreckt.
+                        Wie gross ist der Flächeninhalt des Bilddreiecks?
+                        Um welchen Faktor hat sich der Flächeninhalt verändert?
+                  \item Ein Dreieck mit dem Flächeninhalt \(A\) wird mit dem
+                        Faktor \(k\) gestreckt. Geben Sie eine Formel für den
+                        neuen Flächeninhalt \(A'\) an. Begründen Sie Ihre Formel
+                        mithilfe der Grundseite und der zugehörigen Höhe.
+              \end{enumerate}
+
+        \item \textbf{Wie verändert sich das Volumen?}
+              \begin{enumerate}
+                  \item Ein Quader mit dem Volumen \(12\,\mathrm{cm}^3\) wird
+                        vom Zentrum \(S\) aus mit dem Faktor \(3\) gestreckt.
+                        Wie gross ist das Volumen des Bildquaders?
+                        Um welchen Faktor hat sich das Volumen verändert?
+                  \item Ein Körper mit dem Volumen \(V\) wird mit dem Faktor
+                        \(k\) gestreckt. Geben Sie eine Formel für das neue
+                        Volumen \(V'\) an. Erklären Sie Ihre Überlegung am
+                        Beispiel eines Quaders mit den Kantenlängen \(a,b,c\).
+              \end{enumerate}
+
+              % \item \textbf{Lückentext zu den beiden Beweisen}\\
+              %     Ergänzen Sie die fehlenden Wörter und Terme mithilfe der
+              %     Skizzen zu den beiden Sätzen. Es gilt \(k>1\) und \(S\notin g\).
+              %     \begin{enumerate}
+              %         \item \textbf{\Cref{satz:streckung-geraden}} \enspace
+              %             Die Dreiecke \(SQP'\) und \(SQP\) haben bezüglich der
+              %             Grundseiten \(SP'\) und \(SP\) dieselbe \beweisluecke{2}.
+              %             Da \(\overline{SP'}=k\cdot\overline{SP}\), gilt
+              %             \[
+              %                 A_{SQP'}=\beweisluecke{1.2}\cdot A_{SQP}.
+              %                 \qquad\text{Analog gilt}\qquad
+              %                 A_{SQ'P}=\beweisluecke{1.2}\cdot A_{SQP}.
+              %             \]
+              %             Ziehen wir von beiden Flächeninhalten \(A_{SQP}\) ab,
+              %             so erhalten wir \mbox{\(A_{PQP'}=\beweisluecke{2}\)}.
+              %             Die beiden verbleibenden Dreiecke haben dieselbe
+              %             Grundseite \beweisluecke{1.5}. Ihre Höhen \(x\) und \(y\)
+              %             sind deshalb \beweisluecke{2}. Da \(P'\) und \(Q'\) auf
+              %             derselben Seite von \(g\) liegen, folgt
+              %             \(g\,\beweisluecke{1}\,g'\).
+
+              %         \item \textbf{\Cref{satz:streckung-laengen}} \enspace
+              %             Durch den Vergleich von Dreiecken mit gleicher Höhe
+              %             erhalten wir \(A_{SPQ'}=k\cdot A_{SPQ}\) und
+              %             \(A_{SP'Q'}=k\cdot\beweisluecke{2}\). Somit gilt
+              %             \begin{align*}
+              %                 A_{PP'Q'} &= A_{SP'Q'}-A_{SPQ'}\\
+              %                     &= k\cdot A_{SPQ'}-k\cdot\beweisluecke{2}\\
+              %                     &= k\cdot\bigl(A_{SPQ'}-A_{SPQ}\bigr)\\
+              %                     &= k\cdot\beweisluecke{2}.
+              %             \end{align*}
+              %             Da \(PQ\) und \(P'Q'\) nach \Cref{satz:streckung-geraden}
+              %             \beweisluecke{2.3} sind, haben die Dreiecke \(PP'Q'\)
+              %             und \(PQQ'\) dieselbe Höhe \(h\). Aus der Flächenformel folgt
+              %             \[
+              %                 \tfrac12\cdot\overline{P'Q'}\cdot h
+              %                 = k\cdot\tfrac12\cdot\beweisluecke{1.6}\cdot h.
+              %             \]
+              %             Wir verdoppeln beide Seiten und teilen durch
+              %             \beweisluecke{1}. Damit gilt
+              %             \mbox{\(\overline{P'Q'}=\beweisluecke{2.5}\)}.
+              %     \end{enumerate}
+    \end{enumerate}
+\end{ueb}
+
+\vspace*{4cm}
+
+\begin{satz}{Flächen- und Volumenverhältnisse bei der zentrischen Streckung}{streckung-flaechen-volumen}
+    Bei einer zentrischen Streckung mit dem Faktor \(k>0\) gilt
+    \begin{itemize}
+        \item Der Flächeninhalt \(A\) einer ebenen Figur wird mit dem
+              Faktor \rule[-.5ex]{1.8cm}{.4pt} multipliziert. Für den
+              Flächeninhalt \(A'\) der Bildfigur gilt somit
+              \[
+                  A'=\rule[-.5ex]{2cm}{.4pt}\cdot A.
+              \]
+        \item Das Volumen \(V\) eines Körpers wird mit dem
+              Faktor \rule[-.5ex]{1.8cm}{.4pt} multipliziert. Für das
+              Volumen \(V'\) des Bildkörpers gilt somit
+              \[
+                  V'=\rule[-.5ex]{2cm}{.4pt}\cdot V.
+              \]
+    \end{itemize}
+\end{satz}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsection{Ähnlichkeit}
+
+{\centering
+    \begin{tikzpicture}[>=Stealth,line join=round]
+        \def\figur{(0,0)--(-1.85,-.25)--(-1.45,.3)--(-2,.7)--
+            (-1.08,.83)--(-1.18,1.53)--(-.7,1.6)--cycle}
+        \draw[gray,dashed,scale=1.65] \figur;
+        \draw[gray,dashed,rotate=-80,scale=1.65] \figur;
+        \draw[thick,fill=orange!22] \figur;
+        \node at (-.83,.49) {\(F\)};
+        \draw[blue!65!black,thick,fill=blue!10,shift={(4,-1)},rotate=-80,scale=1.65] \figur;
+        \node at (4.55,.42) {\(F'\)};
+        \draw[->,thin] (-3.3,1.155) arc (160.71:80.71:3.496);
+        \draw[->,thin] (-1.155,2.64) arc (113.63:33.63:2.882);
+        \draw[->] (0,0) -- (4,-1);
+        \draw[->] (.564,3.45) -- ++(4,-1);
+        \fill (0,0) circle (1.4pt) node[below] {\(S\)};
+    \end{tikzpicture}
+    \par}
+
+Die Figur \(F'\) entsteht aus \(F\) durch eine zentrische Streckung,
+gefolgt von einer Drehung und einer Verschiebung. Die entsprechenden
+Winkel sind gleich gross. Die Verhältnisse der Seitenlängen bleiben erhalten.
+
+\begin{definition}{Ähnliche Figuren}{aehnliche-figuren}
+    Zwei Figuren \(F\) und \(F'\) heissen \emph{ähnlich}, wenn man \(F\)
+    durch eine zentrische Streckung und Kongruenzabbildungen in \(F'\)
+    überführen kann. Wir schreiben \(F\sim F'\).
+\end{definition}
+
+\begin{ueb}{Ähnliche Figuren erkennen}{aehnliche-figuren-erkennen}
+    Welche Figuren sind zueinander ähnlich? Notieren Sie alle Paare
+    mit dem Zeichen \(\sim\).
+
+        {\centering
+            \smallskip
+            \begin{tikzpicture}[line join=round,line cap=round,font=\small,
+                    pics/quadrat/.style={code={\draw (-.5,-.5) rectangle (.5,.5);}},
+                    pics/kreis/.style={code={\draw (0,0) circle (.5);}},
+                    pics/ecke/.style={code={\draw (-.5,0)--(-.2,.58)--(.5,.58)--(.2,0)
+                                    --(.5,-.58)--(-.2,-.58)--cycle;}},
+                    pics/stecker/.style={code={\draw[rounded corners=1pt] (-.34,.6)--(.34,.6)
+                                    --(.34,-.39)--(.14,-.39)--(.14,-.62)--(-.14,-.62)--(-.14,-.39)--(-.34,-.39)--cycle;}},
+                    pics/stufe/.style={code={\draw (-.9,-.3)--(.9,-.3)--(.9,.3)--(-.3,.3)
+                                    --(-.3,0)--(-.9,0)--cycle;}},
+                    pics/treppe/.style={code={\draw (-.8,-.4)--(.8,-.4)--(.8,-.2)
+                                    --(.4,-.2)--(.4,0)--(0,0)--(0,.2)--(-.4,.2)--(-.4,.4)--(-.8,.4)--cycle;}},
+                    pics/welle/.style={code={\draw (-.8,0)--(-.53,0) (-.8,0) arc (180:0:.4)
+                                    arc (180:360:.4)--(.53,0);}},
+                    pics/kapsel/.style={code={\draw (-.36,-.33)--(-.36,.33) arc (180:0:.36)
+                                    --(.36,-.33) arc (0:-180:.36)--cycle;}},
+                    pics/oval/.style={code={\draw (0,0) ellipse (.66 and .42);}},
+                    pics/kurz/.style={code={\draw (-.68,-.52)--(.68,-.52)--(.68,-.26)
+                                    --(.34,-.26)--(.34,0)--(0,0)--(0,.26)--(-.34,.26)--(-.34,.52)--(-.68,.52)--cycle;}},
+                    pics/haken/.style={code={\draw (-.3,.68)--(.3,.68)--(.3,-.68)--(.02,-.68)
+                                    --(.02,.38)--(-.3,.38)--cycle;}},
+                    pics/ungleich/.style={code={\draw (-.78,0)--(-.55,0) (-.78,0) arc (180:360:.3)
+                                    arc (180:0:.48)--(.5,0);}},
+                    pics/kurve/.style={code={\draw (-.25,.5)--(0,.5) arc (90:-90:.25)
+                                    --(-.04,0) arc (90:270:.25)--(.23,-.5);}},
+                    pics/offen/.style={code={\draw (-.53,0)--(-.8,0) arc (180:0:.4)
+                                    arc (180:360:.4)--(1.07,0);}},
+                    pics/doppel/.style={code={\draw[semithick]
+                                    (-.25,.56)--(0,.56) arc (90:-90:.31)--(-.04,-.06)
+                                    arc (90:270:.19)--(.23,-.44) arc (90:-90:.06)
+                                    --(-.04,-.56) arc (270:90:.31)--(0,.06)
+                                    arc (-90:90:.19)--(-.25,.44) arc (-90:-270:.06)--cycle;}},
+                    pics/breit/.style={code={\draw (-.6,0)--(-.26,.6)--(.6,.6)--(.38,0)
+                                    --(.6,-.6)--(-.26,-.6)--cycle;}}]
+                % Die gleichen Grundformen werden gedreht und skaliert.
+                \foreach \name/\form/\winkel/\faktor [count=\i from 0] in {
+                        A/quadrat/28/1,B/kapsel/-23/1,C/ecke/0/.92,D/oval/24/1,E/kreis/0/.82,F/stecker/14/.85,
+                        G/kurz/20/.83,H/stecker/60/1.16,I/haken/0/1,K/ungleich/28/1,L/kurve/66/.74,M/welle/0/1.08,
+                        N/doppel/66/.74,O/treppe/-90/.85,P/quadrat/-27/.68,Q/stufe/35/.95,R/stufe/180/.73,S/kreis/0/1.28,
+                        T/offen/40/1,U/doppel/28/1.08,V/ecke/32/.65,W/treppe/0/1.15,X/welle/180/.73,Y/breit/90/1}{
+                        \begin{scope}[shift={({2.42*mod(\i,6)},{-2.09*floor(\i/6)})}]
+                            \pic[rotate=\winkel,scale=\faktor] {\form};
+                            \node at (0,-.96) {\(\name\)};
+                        \end{scope}
+                    }
+            \end{tikzpicture}
+            \par}
+    % \medskip\par\rule{\linewidth}{.4pt}
+\end{ueb}
+\karofeld{1.6}
+% {\centering
+%     \rotatebox{180}{\small \(A\sim P,\quad E\sim S,\quad Q\sim R,\quad
+%         F\sim H,\quad U\sim N,\quad C\sim V,\quad M\sim X,\quad O\sim W\)}
+% \par}
+
+\clearpage
+Aus den Eigenschaften von Kongruenz und zentrischer Streckung folgt:
+\begin{satz}{Eigenschaften ähnlicher Figuren}{aehnliche-figuren}
+    In ähnlichen Figuren sind entsprechende Winkel gleich gross.
+    Die Längen entsprechender Strecken stehen alle im selben Verhältnis.
+
+    Werden die Streckenlängen mit dem Faktor \(k\) multipliziert,
+    so werden die Flächeninhalte mit dem Faktor \(k^2\) multipliziert.
+\end{satz}
+
+Wissen wir, dass zwei Figuren ähnlich sind, so können wir aus den
+Massangaben der einen Figur die fehlenden Masse der anderen berechnen.
+
+\begin{ueb}{Längen, Flächeninhalte und Volumen}{aehnlichkeit-masse}
+    \begin{enumerate}[nosep]
+        \item Die beiden Figuren in jeder Teilaufgabe sind ähnlich.
+              Geben Sie alle Seitenlängen beider Figuren an.
+
+                  {\centering
+                      \begin{tikzpicture}[font=\footnotesize,line join=round,
+                              gross/.style={draw=blue!65!black,fill=blue!9},
+                              klein/.style={draw=orange!80!black,fill=orange!14}]
+                          \node at (0,1.2) {a)};
+                          \node at (4.8,1.2) {b)};
+                          \node at (9.45,1.2) {c)};
+                          \def\parallelogramm{(0,0)--(9,0)--(11.416,1.778)--(2.416,1.778)--cycle}
+                          \draw[gross,scale=.29] \parallelogramm;
+                          \node at (1.3,-.28) {9 cm};
+                          \node at (-.08,.45) {3 cm};
+                          \draw[klein,shift={(3.65,1.18)},rotate=-90,scale=.19333] \parallelogramm;
+                          \node at (3.75,-1.33) {2 cm};
+                          \def\drachen{(0,0)--(1.981,.272)--(2.943,0)--(1.981,-.272)--cycle}
+                          \draw[gross,shift={(5.1,.57)},scale=1.25] \drachen;
+                          \node at (6.28,1.06) {5 cm};
+                          \draw[klein,shift={(7.4,-.63)},rotate=180,scale=.5] \drachen;
+                          \node at (6.98,-.24) {2 cm};
+                          \node at (5.99,-1.04) {1 cm};
+                          \def\viereck{(0,0)--(6,0)--(3.75,1.9843)--(-.25,1.9843)--cycle}
+                          \draw[gross,shift={(10,.06)},scale=.51] \viereck;
+                          \node at (11,1.34) {4 cm};
+                          \node at (9.53,.51) {2 cm};
+                          \node at (10.88,-.21) {6 cm};
+                          \draw[klein,shift={(13.56,-.46)},rotate=180,scale=.34] \viereck;
+                          \node at (12.65,-.21) {4 cm};
+                          \node at (11.45,-1.04) {2 cm};
+                      \end{tikzpicture}
+                      \par}
+              \bigskip
+        \item Berechnen Sie die fehlenden Flächeninhalte.
+              \begin{enumerate}[nosep]
+                  \item Das kleinere Drachenviereck in Aufgabe 1b hat den
+                        Flächeninhalt \(0.8\,\mathrm{cm}^2\). Welchen Flächeninhalt
+                        hat das grössere Drachenviereck?
+                  \item Das grössere Parallelogramm in Aufgabe 1a hat den
+                        Flächeninhalt \(16\,\mathrm{cm}^2\). Welchen Flächeninhalt
+                        hat das kleinere Parallelogramm?
+              \end{enumerate}
+              \bigskip
+        \item \begin{minipage}[t]{.59\linewidth}
+                  Das Trapez \(ABDC\) besteht aus den beiden ähnlichen
+                  gleichschenkligen Dreiecken \(ABC\) und \(BCD\). Im Dreieck
+                  \(ABC\) gilt \(a=b=13\,\mathrm{cm}\) und \(c=10\,\mathrm{cm}\).
+                  Berechnen Sie den Umfang und den Flächeninhalt des Trapezes.
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.39\linewidth}
+                  \vspace{-\baselineskip}
+                  \begin{tikzpicture}[scale=.22,font=\footnotesize,line join=round]
+                      \coordinate (A) at (0,0);
+                      \coordinate (B) at (10,0);
+                      \coordinate (C) at (5,12);
+                      \coordinate (D) at (21.9,12);
+                      \fill[orange!16] (A)--(B)--(C)--cycle;
+                      \fill[blue!10] (B)--(C)--(D)--cycle;
+                      \draw (C)--node[left] {\(b\)} (A)--node[below] {\(c\)} (B)--(D)--cycle;
+                      \draw (B)--node[right] {\(a\)} (C);
+                      \foreach \P/\pos in {A/below left,B/below right,C/above,D/above}{
+                              \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
+                          }
+                  \end{tikzpicture}
+              \end{minipage}
+
+              \bigskip
+        \item Alle Kantenlängen eines Quaders mit dem Volumen
+              \(10\,\mathrm{cm}^3\) werden verfünffacht. Welches Volumen
+              hat der vergrösserte Quader?
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+
+\subsubsection*{Lösungen}
+\begin{enumerate}
+    \item Seitenlängen in cm, jeweils zuerst die grössere Figur
+          \begin{enumerate}[nosep]
+              \item \(9,\ 3,\ 9,\ 3\) und \(6,\ 2,\ 6,\ 2\)
+              \item \(5,\ 2.5,\ 2.5,\ 5\) und \(2,\ 1,\ 1,\ 2\)
+              \item \(6,\ 3,\ 4,\ 2\) und \(4,\ 2,\ \frac83,\ \frac43\)
+          \end{enumerate}
+    \item \begin{enumerate}[nosep]
+              \item \(5\,\mathrm{cm}^2\)
+              \item \(\frac{64}{9}\,\mathrm{cm}^2\)
+          \end{enumerate}
+    \item \(U=\frac{284}{5}\,\mathrm{cm}\), \(\quad A=\frac{807}{5}\,\mathrm{cm}^2\)
+    \item \(1250\,\mathrm{cm}^3\)
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsection{Ähnliche Dreiecke}
+
+Die Definition der Ähnlichkeit ist in der Praxis oft schwierig anzuwenden.
+Wie lässt sich feststellen, ob man eine Figur durch eine zentrische Streckung
+und Kongruenzabbildungen in eine andere überführen kann?
+Für die Kongruenz von Dreiecken kennen wir bereits die Kongruenzsätze.
+Nun suchen wir entsprechende Kriterien für die Ähnlichkeit von Dreiecken.
+
+\medskip
+Vergleichen Sie Ihr Geodreieck mit dem Ihrer Nachbarin oder Ihres Nachbarn.
+Welche Winkel stimmen auch bei unterschiedlich grossen Geodreiecken überein?
+Welche Bedingungen muss ein Dreieck erfüllen, damit es die Form eines
+Geodreiecks hat? Wie könnte ein Ähnlichkeitssatz lauten?
+
+\begin{satz}{Ähnlichkeitssatz für zwei Winkel (WW)}{aehnlichkeit-ww}
+    Stimmen zwei Dreiecke in zwei Winkeln überein, so sind sie ähnlich.
+\end{satz}
+
+\textbf{Beweis:}
+\begin{center}
+    \begin{tikzpicture}[line join=round,font=\small]
+        \coordinate (A) at (0,0);
+        \coordinate (Bs) at ({2+2*sqrt(3)},0);
+        \coordinate (Cs) at (2,{2*sqrt(3)});
+        \coordinate (B) at (barycentric cs:A=.3,Bs=.7);
+        \coordinate (C) at (barycentric cs:A=.3,Cs=.7);
+        \begin{scope}[shift={(8,0)},rotate=46]
+            \coordinate (A') at (0,0);
+            \coordinate (B') at ({2+2*sqrt(3)},0);
+            \coordinate (C') at (2,{2*sqrt(3)});
+        \end{scope}
+        \fill[blue!7] (A)--(Bs)--(Cs)--cycle;
+        \fill[blue!7] (A')--(B')--(C')--cycle;
+        \foreach \P/\start/\ende/\farbe/\winkel in {
+                A/0/60/orange/\alpha,B/135/180/blue/\beta,
+                Bs/135/180/blue/\beta,
+                A'/46/106/orange/\alpha',B'/181/226/blue/\beta'}{
+                \begin{scope}[shift={(\P)}]
+                    \filldraw[fill=\farbe!15,draw=\farbe!75!black]
+                    (0,0)--(\start:.76) arc (\start:\ende:.76)--cycle;
+                    \node at ({(\start+\ende)/2}:.48) {\(\winkel\)};
+                \end{scope}
+            }
+        \draw[thick] (A)--(B)--(C)--cycle;
+        \draw[thick,dashed] (B)--(Bs)--(Cs)--(C);
+        \draw[thick] (A')--(B')--(C')--cycle;
+        \foreach \P/\pos in {A/below,B/below,C/left,A'/below,B'/above,C'/above left}{
+                \node[\pos] at (\P) {\(\P\)};
+            }
+        \node[below] at (Bs) {\(B^*\)};
+        \node[above] at (Cs) {\(C^*\)};
+    \end{tikzpicture}
+\end{center}
+\karofeld{7}
+\clearpage
+Neben dem Ähnlichkeitssatz WW gibt es weitere Kriterien für die Ähnlichkeit von Dreiecken:
+\begin{satz}{Weitere Ähnlichkeitssätze}{weitere-aehnlichkeitssaetze}
+    Zwei Dreiecke sind ähnlich, wenn eine der folgenden Bedingungen erfüllt ist.
+    \begin{itemize}[nosep]
+        \item \textbf{SWS} Die Dreiecke stimmen im Verhältnis zweier Seitenlängen
+              und im eingeschlossenen Winkel überein.
+        \item \textbf{SSS} Die drei Seitenlängen des einen Dreiecks sind
+              proportional zu den entsprechenden Seitenlängen des anderen Dreiecks.
+        \item \textbf{SsW} Die Dreiecke stimmen im Verhältnis zweier Seitenlängen
+              und im Winkel gegenüber der längeren dieser beiden Seiten überein.
+    \end{itemize}
+\end{satz}
+
+
+\begin{bsp}{Ähnliche rechtwinklige Dreiecke}{aehnliche-rechtwinklige-dreiecke}
+    \begin{minipage}{.48\linewidth}
+        In der nebenstehenden Figur sind die Streckenlängen
+        \(\overline{CA}=15\,\mathrm{m}\), \(\overline{CB}=8\,\mathrm{m}\)
+        und \(\overline{CD}=7\,\mathrm{m}\) bekannt.
+
+        \medskip
+        Berechnen Sie die Länge der Strecke \(ED\).
+    \end{minipage}\hfill
+    \begin{minipage}{.5\linewidth}
+        \centering
+        \begin{tikzpicture}[scale=.42,font=\small,line join=round]
+            \coordinate (C) at (0,0);
+            \coordinate (A) at (15,0);
+            \coordinate (B) at (0,8);
+            \coordinate (D) at (7,0);
+            % E ist der Lotfusspunkt von D auf AB.
+            \coordinate (E) at ({15-1800/289},{960/289});
+            \fill[blue!9] (A)--(D)--(E)--cycle;
+            \foreach \P/\winkel in {C/0,E/-118.0725}{
+                    \begin{scope}[shift={(\P)},rotate=\winkel]
+                        \filldraw[fill=green!12,draw=green!45!black]
+                        (0,0)--(1.25,0) arc (0:90:1.25)--cycle;
+                        \fill (45:.7) circle (1pt);
+                    \end{scope}
+                }
+            \draw[thick] (C)--(A)--(B)--cycle (D)--(E);
+            \foreach \P/\pos in {A/right,B/above,C/below left,D/below,E/above right}{
+                    \fill (\P) circle (1.5pt) node[\pos] {\(\P\)};
+                }
+        \end{tikzpicture}
+    \end{minipage}
+    \karofeld{10}
+    % \medskip
+    % Die Dreiecke \(ABC\) und \(ADE\) haben den Winkel bei \(A\) gemeinsam.
+    % Die Winkel bei \(C\) und \(E\) sind beide rechte Winkel.
+    % Nach \Cref{satz:aehnlichkeit-ww} sind die Dreiecke daher ähnlich.
+
+    % Um den Streckfaktor \(k\) vom grossen zum kleinen Dreieck zu bestimmen,
+    % vergleichen wir die beiden Hypotenusen. Es gilt
+    % \begin{align*}
+    %     \overline{AD} & = \overline{AC}-\overline{CD}
+    %     =(15-7)\,\mathrm{m}=8\,\mathrm{m},                               \\
+    %     \overline{AB} & = \sqrt{\overline{AC}^{\,2}+\overline{CB}^{\,2}}
+    %     =\sqrt{15^2+8^2}\,\mathrm{m}=17\,\mathrm{m}.
+    % \end{align*}
+    % Damit ist \(k=\frac{8}{17}\). Für die beiden kurzen Katheten gilt also
+    % \[
+    %     \overline{ED}=k\cdot\overline{BC}
+    %     =\frac{8}{17}\cdot8\,\mathrm{m}
+    %     =\boxed{\frac{64}{17}\,\mathrm{m}}.
+    % \]
+\end{bsp}
+
+
+\clearpage
+\begingroup
+\tikzset{pics/recht/.style={code={
+                    \draw (3.5mm,0) arc (0:90:3.5mm);
+                    \fill (45:2mm) circle (.85pt);
+                }}}
+\begin{ueb}{Aufgaben zur Ähnlichkeit}{aufgaben-aehnlichkeit}
+    \begin{enumerate}[nosep,itemsep=2.2mm]
+        \item \begin{minipage}[t]{.53\linewidth}
+                  Die parallelen Geraden \(f\) und \(g\) schneiden die Geraden
+                  \(p\) und \(q\). Alle Längen sind in cm angegeben.
+                  \begin{enumerate}[leftmargin=*,nosep]
+                      \item Begründen Sie, weshalb die Dreiecke \(ABS\) und \(CDS\) ähnlich sind.
+                      \item \(a=7,\ b=3,\ c=5.6\). Gesucht ist \(d\).
+                      \item \(a+b=9,\ c=6,\ d=1.5\). Gesucht sind \(a\) und \(b\).
+                      \item \(b\) beträgt \(60\,\%\) von \(a\) und \(c=8\).
+                            Gesucht ist \(d\).
+                  \end{enumerate}
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.45\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[font=\small,scale=.82]
+                      \coordinate (S) at (0,0);
+                      \coordinate (L) at (-1.2,-.48);
+                      \coordinate (K) at (-1.6,.96);
+                      \coordinate (R) at (2.4,.96);
+                      \coordinate (T) at (3.2,-1.92);
+                      \draw[blue!65!black,thick] (-1.8,1.68) node[above] {\(f\)} -- (-1,-1.2)
+                      (2.2,1.68) node[above] {\(g\)} -- (3.4,-2.64);
+                      \draw (-2,-.8)--(L)--node[below] {\(b\)} (S)--node[below] {\(a\)} (R)--(3.1,1.24) node[right] {\(p\)};
+                      \draw (-2.2,1.32)--(K)--node[above] {\(d\)} (S)--node[above] {\(c\)} (T)--(3.7,-2.22) node[right] {\(q\)};
+                      \foreach \P/\name/\pos in {K/A/above right,L/B/below left,R/C/above left,T/D/below left,S/S/below}{
+                              \fill (\P) circle (1.5pt) node[\pos,outer sep=2pt] {\(\name\)};
+                          }
+                  \end{tikzpicture}
+              \end{minipage}
+
+        \item \begin{minipage}[t]{.47\linewidth}
+                  In der Skizze gilt \(a=3\,\mathrm{cm}\), \(b=4\,\mathrm{cm}\)
+                  und \(m=1\,\mathrm{cm}\). Berechnen Sie \(x\) und \(y\).
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.51\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[font=\small,scale=.85]
+                      \draw (0,3)--node[left] {\(a\)} (0,0)--node[below] {\(b\)} (4,0)
+                      --(3.2,.6)--cycle;
+                      \draw[very thick,blue!70!black] (3.2,.6)--(4,0);
+                      \foreach \X/\Y in {3.2/.6,4/0}{
+                              \fill[blue!70!black] (\X,\Y) circle (1.6pt);
+                              \draw[thin] (\X,\Y)--++(.39,.52);
+                          }
+                      \draw[<->,>=Stealth,blue!70!black] (3.5,1)--node[above right] {\(m\)} (4.3,.4);
+                      \draw (0,3)--node[above] {\(y\)} (3.2,3)--node[right] {\(x\)} (3.2,.6);
+                      \pic at (0,0) {recht};
+                      \pic[rotate=-90] at (0,3) {recht};
+                      \pic[rotate=180] at (3.2,3) {recht};
+                  \end{tikzpicture}
+              \end{minipage}
+
+        \item \begin{minipage}[t]{.47\linewidth}
+                  Das gleichseitige Dreieck \(ABC\) hat die Seitenlänge
+                  \(12\,\mathrm{cm}\). Ein Schnitt parallel zu \(AB\) trennt die
+                  Spitze ab. Das verbleibende Trapez ist \(3\,\mathrm{cm}\) hoch.
+                  Wie lang ist die Strecke \(DE\)?
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.51\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[scale=.245,font=\small]
+                      \coordinate (A) at (0,0);
+                      \coordinate (B) at (12,0);
+                      \coordinate (C) at (6,{6*sqrt(3)});
+                      \coordinate (D) at ({sqrt(3)},3);
+                      \coordinate (E) at ({12-sqrt(3)},3);
+                      \filldraw[fill=blue!10] (A)--(B)--(E)--(D)--cycle;
+                      \draw[dashed] (D)--(C)--(E);
+                      \foreach \P/\pos in {A/below,B/below,C/above,D/left,E/right}{
+                              \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
+                          }
+                  \end{tikzpicture}
+              \end{minipage}
+
+        \item \begin{minipage}[t]{.51\linewidth}
+                  Im rechtwinkligen Dreieck \(ABC\) sind die Katheten
+                  \(a=\overline{BC}\) und \(b=\overline{AC}\) bekannt.
+                  Der Flächeninhalt des Dreiecks \(ADE\) ist dreimal so gross
+                  wie jener des Vierecks \(BDEC\). Drücken Sie \(\overline{AE}\)
+                  durch \(a\) und \(b\) aus.
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.47\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[font=\small,scale=.88]
+                      % Beispiel mit a:b = 2:5 und A_ABC : A_ADE = 2:3.
+                      \pgfmathsetmacro{\winkelA}{atan(2/5)}
+                      \pgfmathsetmacro{\streckeAB}{5.8*sqrt(2/3)/cos(\winkelA)}
+                      \coordinate (A) at (0,0);
+                      \coordinate (B) at (\streckeAB,0);
+                      \coordinate (D) at (5.8,0);
+                      \coordinate (E) at (5.8,{5.8*tan(\winkelA)});
+                      \coordinate (C) at (\winkelA:{\streckeAB*cos(\winkelA)});
+                      \filldraw[fill=blue!10] (B)--(D)--(E)--(C)--cycle;
+                      \draw (B)--(A)--node[above left] {\(b\)} (C)--node[right] {\(a\)} (B);
+                      \pic[rotate=90] at (D) {recht};
+                      \pic[rotate=\winkelA-90] at (C) {recht};
+                      \foreach \P/\pos in {A/below,B/below,C/above left,D/below,E/above}{
+                              \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
+                          }
+                  \end{tikzpicture}
+              \end{minipage}
+
+        \item Im Dreieck \(ABC\) gilt \(\overline{AB}=16.5\,\mathrm{cm}\).
+              Eine Parallele zu \(AB\) hat vom Punkt \(C\) den Abstand
+              \(6.6\,\mathrm{cm}\). Die Strecke zwischen ihren Schnittpunkten
+              mit \(AC\) und \(BC\) ist \(13.2\,\mathrm{cm}\) lang.
+              Berechnen Sie die Höhe \(h_c\) des Dreiecks.
+
+        \item \begin{minipage}[t]{.49\linewidth}
+                  Das kleine Dreieck hat den Flächeninhalt \(9.9\,\mathrm{cm}^2\).
+                  Wie gross ist der Flächeninhalt des gefärbten Trapezes?
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.49\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[scale=.31,font=\small]
+                      \filldraw[fill=blue!12] (0,0)--(14,0)--(6,4.4)--(0,4.4)--cycle;
+                      \draw (0,4.4)--(0,7.7)--(6,4.4);
+                      \path (0,0)--node[left] {\(4.4\,\mathrm{cm}\)} (0,4.4)
+                      --node[below] {\(6\,\mathrm{cm}\)} (6,4.4);
+                      \pic at (0,0) {recht};
+                      \pic[rotate=-90] at (0,4.4) {recht};
+                  \end{tikzpicture}
+              \end{minipage}
+
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\begin{bsp}{Die Winkelhalbierende im Dreieck}{winkelhalbierende}
+    Die Winkelhalbierende \(w_\gamma\) schneidet die Seite \(AB\) im Punkt \(S\).
+
+    Beweisen Sie: Die Winkelhalbierdende schneidet die gegenüberliegende Seite im Verhältnis der anliegenden Seiten. Also
+    \[\overline{SA}:\overline{SB}=b:a \]
+    \emph{Tipp.}Die Parallele
+    zu \(BC\) schneidet die verlängerte Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
+
+    % \begin{minipage}[t]{.58\linewidth}
+    % \karofeld{5}
+    % \begin{enumerate}[label=(\alph*),leftmargin=*,ref=\alph*]
+    %     \item Beweisen Sie, dass
+    %           \(\overline{SA}:\overline{SB}=b:a\) gilt.
+
+    %           \emph{Tipp.} Zeichnen Sie durch \(A\) die Parallele
+    %           zu \(BC\). Sie schneidet die verlängerte
+    %           Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
+    %     \item Formulieren Sie das Ergebnis als Satz über die
+    %           Winkelhalbierende im Dreieck.
+    %     % \end{enumerate}
+    % \end{minipage}\hfill
+    % \begin{minipage}[t]{.4\linewidth}
+    \vspace{-\baselineskip}\centering
+    \begin{tikzpicture}[font=\small,scale=.94]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (4.8,0);
+        \coordinate (C) at (3,2.4);
+        \coordinate (D) at ({.6*sqrt(14.76)},{-.8*sqrt(14.76)});
+        \coordinate (S) at ({4.8*sqrt(14.76)/(sqrt(14.76)+3)},0);
+        \draw (A)--(B)--node[right] {\(a\)} (C)--node[above left] {\(b\)} cycle;
+        \draw[gray,dashed] (-.36,.48)--(D);
+        \draw (C) ++(-141.34:1) arc (-141.34:-53.13:1);
+        \foreach \winkel in {-119.29,-75.18}{
+                \path (C) ++(\winkel:.68) node {\(\frac{\gamma}{2}\)};
+            }
+        \draw[blue!65!black] (C)--(S);
+        \draw[blue!65!black,dashed] (S)--(D) node[below left] {\(w_\gamma\)};
+        \foreach \P/\pos in {A/left,B/right,C/above,S/below right,D/right}{
+                \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
+            }
+    \end{tikzpicture}
+    % \end{minipage}
+    \karofeld{10}
+\end{bsp}
+\clearpage
+\begin{ueb}{Weitere Aufgaben zur Ähnlichkeit}{weitere-aufgaben-aehnlichkeit}
+    \begin{enumerate}[start=7,itemsep=4mm]
+        \item Verwenden Sie für diese Aufgaben den Satz aus \Cref{bsp:winkelhalbierende}.
+              \begin{enumerate}
+                  \item Im rechtwinkligen Dreieck \(ABC\) mit
+                        \(\gamma=90^\circ\) schneidet die Winkelhalbierende \(w_\gamma\)
+                        die Hypotenuse \(AB\) im Punkt \(S\). Es gilt
+                        \(\overline{AS}=6\,\mathrm{cm}\) und \(\overline{BS}=4.5\,\mathrm{cm}\).
+                        Wie gross ist der Flächeninhalt des Dreiecks?
+
+                  \item \begin{minipage}[t]{.45\linewidth}
+                            Wie gross ist der Umkreisradius des rechtwinkligen Dreiecks
+                            \(PQR\)? Die Winkelhalbierende \(w_\alpha\) schneidet \(QR\) in \(S\).
+                        \end{minipage}\hfill
+                        \begin{minipage}[t]{.53\linewidth}
+                            \vspace{-\baselineskip}\centering
+                            \begin{tikzpicture}[scale=1.12,font=\small]
+                                \coordinate (P) at (0,0);
+                                \coordinate (Q) at (5,0);
+                                \coordinate (R) at (1.8,2.4);
+                                \coordinate (S) at (3,1.5);
+                                \draw (P)--(R)--node[above,sloped] {\(12\,\mathrm{cm}\)} (S)
+                                --node[above,sloped] {\(20\,\mathrm{cm}\)} (Q)--cycle;
+                                \pic[rotate=-126.87] at (R) {recht};
+                                \draw (P) ++(.65,0) arc (0:53.13:.65);
+                                \draw[blue!65!black] (P)--(3.85,1.925) node[right] {\(w_\alpha\)};
+                                \foreach \P/\pos in {P/below,Q/below,R/above,S/below}{
+                                        \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
+                                    }
+                            \end{tikzpicture}
+                        \end{minipage}
+              \end{enumerate}
+
+        \item \begin{minipage}[t]{.46\linewidth}
+                  \textbf{Challenge}\quad Der Halbkreis über \(AB\) hat den Radius \(22.5\,\mathrm{cm}\).
+                  Es gilt \(\overline{AC}=36\,\mathrm{cm}\) und
+                  \(\overline{AP}=\overline{PQ}=\overline{QR}\).
+                  Wie gross ist der Flächeninhalt des gefärbten Trapezes?
+
+                  \emph{Tipp.} Berechnen Sie zuerst den Flächeninhalt des Dreiecks
+                  \(ABC\) und dann die Länge von \(CR\).
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.52\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[scale=.145,font=\small]
+                      \draw (0,0) arc (180:0:22.5)--cycle;
+                      \filldraw[fill=blue!12] (9.6,0)--(19.2,0)--(19.2,14.4)--(9.6,7.2)--cycle;
+                      \draw (0,0)--(28.8,21.6) node[above right] {\(C\)}--(28.8,0);
+                      \foreach \x/\P in {0/A,9.6/P,19.2/Q,28.8/R,45/B}{
+                              \node[below] at (\x,0) {\(\P\)};
+                          }
+                      \foreach \x in {9.6,19.2,28.8}{
+                              \pic[rotate=90] at (\x,0) {recht};
+                          }
+                      \fill (22.5,0) circle (1.4pt);
+                  \end{tikzpicture}
+              \end{minipage}
+    \end{enumerate}
+\end{ueb}
+\endgroup
+
+\clearpage
+\subsubsection*{Lösungen}
+\begin{enumerate}
+    \item \begin{enumerate}
+              \item \(\angle ASB=\angle CSD\) (Scheitelwinkel) und
+                    \(\angle SAB=\angle SDC\) (Z-Winkel).
+                    Daher gilt \(\triangle ABS\sim\triangle CDS\) nach WW.
+              \item \(d=2.4\,\mathrm{cm}\)
+              \item \(a=7.2\,\mathrm{cm}\), \(\quad b=1.8\,\mathrm{cm}\)
+              \item \(d=4.8\,\mathrm{cm}\)
+          \end{enumerate}
+    \item \(x=2.4\,\mathrm{cm}\), \(\quad y=3.2\,\mathrm{cm}\)
+    \item \(\overline{DE}=(12-2\sqrt{3})\,\mathrm{cm}\approx8.54\,\mathrm{cm}\)
+    \item \(\overline{AE}=\sqrt{\frac32}\cdot\sqrt{a^2+b^2}\)
+    \item \(h_c=8.25\,\mathrm{cm}\)
+    \item \(A=44\,\mathrm{cm}^2\)
+    \item \begin{enumerate}
+              \item \(A=26.46\,\mathrm{cm}^2\)
+              \item \(r=20\,\mathrm{cm}\)
+          \end{enumerate}
+    \item \(A=103.68\,\mathrm{cm}^2\)
+\end{enumerate}
