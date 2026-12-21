@@ -1148,6 +1148,26 @@ Neben dem Ähnlichkeitssatz WW gibt es weitere Kriterien für die Ähnlichkeit v
     \item \(A=103.68\,\mathrm{cm}^2\)
 \end{enumerate}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \clearpage
 
 \subsubsection*{Spezielle Verhältnisse im Dreieck}
@@ -1373,7 +1393,7 @@ verlängerte Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
 \subsubsection{Lernaufgaben}
 \begingroup
 % Gemeinsame Skizze der beiden Lernaufgaben. CD ist die Höhe auf AB.
-\newcommand{\euklidDreieck}{%
+\newcommand{\euklidDreieck}[1][below]{%
     \begin{tikzpicture}[font=\small,line join=round]
         \coordinate (A) at (0,0);
         \coordinate (D) at (3.6,0);
@@ -1395,7 +1415,7 @@ verlängerte Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
         \draw (A)--node[above] {\(q\)} (D)--node[above] {\(p\)} (B);
         \draw (C)--node[left] {\(h\)} (D);
         \path (A)--node[below] {\(c\)} (B);
-        \foreach \P/\pos in {A/left,B/right,C/above,D/below}{
+        \foreach \P/\pos in {A/left,B/right,C/above,D/#1}{
                 \fill (\P) circle (1.4pt) node[\pos] {\(\P\)};
             }
     \end{tikzpicture}%
@@ -1408,18 +1428,20 @@ verlängerte Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
             \item Begründen Sie, weshalb die Dreiecke \(ABC\) und \(BDC\)
                   ähnlich sind.
         \end{enumerate}
-        \karofeld{3.2}
+        \karofeld{3}
     \end{minipage}\hfill
     \begin{minipage}{.52\linewidth}
         \vspace*{1.8cm}
-        \euklidDreieck
-        \par\vspace*{1.6cm}
+        \euklidDreieck[below left]
+        % \par\vspace*{1.6cm}
     \end{minipage}
 
     \begin{enumerate}[start=2]
-        \item Es sei \(a=4\,\mathrm{cm}\) und \(c=16\,\mathrm{cm}\).
-              Berechnen Sie mithilfe der Ähnlichkeit die Länge \(p\).
-              \karofeld{3.2}
+        \item \begin{minipage}[t]{.68\linewidth}
+                  Es sei \(a=4\,\mathrm{cm}\) und \(c=16\,\mathrm{cm}\).
+                  Berechnen Sie mithilfe der Ähnlichkeit die Länge \(p\).
+                  \karofeld{3.2}
+              \end{minipage}
         \item Geben Sie eine Formel an, mit der Sie \(p\) allgemein aus
               \(a\) und \(c\) berechnen können.
               \karofeld{2.4}
@@ -1428,7 +1450,7 @@ verlängerte Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
 
               Beide Seiten der neuen Gleichung lassen sich als Flächeninhalte
               deuten. Welche Figuren haben demnach denselben Flächeninhalt?
-              Zeichnen Sie die entsprechenden Figuren in die Skizze oben ein.
+              Zeichnen Sie die entsprechenden Figuren in die Skizze oben ein. Wenn Sie es geschickt anstellen, geraten Sie mit den Figuren nicht in den Text\dots
     \end{enumerate}
 \end{LA}
 
@@ -1466,6 +1488,350 @@ verlängerte Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
     \vspace{1.8cm}
 
     \textbf{Zusatz}\quad Beweisen Sie den Satz von Pythagoras mit dem
-    Kathetensatzes aus Lernaufgabe~\ref*{LA:kathetensatz}.
+    Kathetensatz aus Lernaufgabe~\ref*{LA:kathetensatz}.
 \end{LA}
+
+
+
+
+
+
+
+
+\clearpage
+\subsubsection{Theorie und Übungen}
+
+% Dasselbe rechtwinklige Dreieck für die drei Flächendarstellungen.
+\tikzset{pics/rechterWinkel/.style={code={
+                    \draw (0:.34) arc (0:90:.34);
+                    \fill (45:.19) circle (.85pt);
+                }}}
+\newcommand{\flaechendreieck}{%
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (5,0);
+    \coordinate (C) at (3.2,2.4);
+    \coordinate (D) at (3.2,0);
+}
+\newcommand{\dreiecksrand}{%
+    \draw[thick] (A)--(B)--(C)--cycle;
+    \pic[rotate=216.87] at (C) {rechterWinkel};
+    \foreach \P/\pos in {A/left,B/right,C/above}{
+            \fill (\P) circle (1.4pt) node[\pos,fill=white,inner sep=1pt,outer sep=2pt] {\(\P\)};
+        }
+}
+\newcommand{\kathetenquadrate}{%
+    \draw[fill=orange!15] (A)--(C)--(.8,5.6)--(-2.4,3.2)--cycle;
+    \draw[fill=blue!10] (B)--(C)--(5.6,4.2)--(7.4,1.8)--cycle;
+    \node at (.4,2.8) {\(b^2\)};
+    \node at (5.3,2.1) {\(a^2\)};
+}
+
+Das rechtwinklige Dreieck ist vor allem wegen des Satzes von Pythagoras bekannt.
+
+\begin{satz}[sidebyside,righthand width=6.6cm]{Satz von Pythagoras}{pythagoras}
+    Im rechtwinkligen Dreieck ist der Flächeninhalt des Quadrats über der
+    Hypotenuse gleich der Summe der Flächeninhalte der beiden Quadrate
+    über den Katheten.
+    \[
+        a^2+b^2=c^2
+    \]
+    \tcblower
+    \centering
+    \begin{tikzpicture}[scale=.56,font=\small]
+        \flaechendreieck
+        \kathetenquadrate
+        \draw[fill=teal!12] (A)--(0,-5)--(5,-5)--(B)--cycle;
+        \node at (2.5,-2.5) {\(c^2\)};
+        \path (A)--node[above] {\(c\)} (B)--node[above right] {\(a\)} (C)
+        --node[above left] {\(b\)} cycle;
+        \dreiecksrand
+    \end{tikzpicture}
+\end{satz}
+
+\begin{minipage}{.55\linewidth}
+    Die Höhe \(h\) auf die Hypotenuse zerlegt das Dreieck \(ABC\) in
+    die beiden Dreiecke \(ADC\) und \(BDC\). Alle drei Dreiecke stimmen
+    in ihren Winkelgrössen überein und sind daher paarweise ähnlich.
+    So lassen sich zwei weitere Sätze über Flächeninhalte herleiten.
+    % , die nach Euklid\footnote{Euklid von Alexandria war ein griechischer Mathematiker,
+    % der um 300 v.\,Chr. lebte.} benannt sind.
+\end{minipage}\hfill
+\begin{minipage}{.43\linewidth}
+    \centering\euklidDreieck
+\end{minipage}
+
+\medskip
+Aus \(\triangle ACD\sim\triangle CBD\) folgt \(\frac{h}{q}=\frac{p}{h}\).
+Multiplizieren wir beide Seiten mit \(qh\), so erhalten wir \(h^2=pq\).
+
+\begin{satz}[sidebyside,righthand width=6.6cm]{Höhensatz von Euklid}{hoehensatz}
+    Das Quadrat über der Höhe auf die Hypotenuse hat denselben
+    Flächeninhalt wie das Rechteck mit den beiden Hypotenusenabschnitten
+    \(p\) und \(q\) als Seitenlängen.
+    \[
+        h^2=p\cdot q
+    \]
+    \tcblower
+    \centering
+    \begin{tikzpicture}[font=\small]
+        \flaechendreieck
+        \draw[fill=teal!15] (A) rectangle (3.2,-1.8);
+        \draw[fill=blue!10] (D) rectangle (5.6,2.4);
+        \node at (1.6,-.9) {\(p\cdot q\)};
+        \node at (4.96,1.73) {\(h^2\)};
+        \draw (C)--node[left] {\(h\)} (D);
+        \path (A)--node[above] {\(q\)} (D)--node[below] {\(p\)} (B)
+        (D)--node[right] {\(p\)} (3.2,-1.8);
+        \dreiecksrand
+    \end{tikzpicture}
+\end{satz}
+
+
+\clearpage
+Nun vergleichen wir jedes der beiden Teildreiecke mit dem ganzen Dreieck.
+
+\medskip
+\begin{minipage}{.42\linewidth}
+    \centering\euklidDreieck
+\end{minipage}\hfill
+\begin{minipage}{.56\linewidth}
+    Aus \(\triangle ABC\sim\triangle CBD\) folgt
+    \[
+        \frac{a}{c}=\frac{p}{a}\quad\Longrightarrow\quad a^2=p\cdot c.
+    \]
+    Aus \(\triangle ABC\sim\triangle ACD\) folgt
+    \[
+        \frac{b}{c}=\frac{q}{b}\quad\Longrightarrow\quad b^2=q\cdot c.
+    \]
+\end{minipage}
+
+\begin{satz}[sidebyside,righthand width=6.6cm]{Kathetensatz von Euklid}{kathetensatz}
+    Das Quadrat über einer Kathete hat denselben Flächeninhalt wie das
+    Rechteck aus der Hypotenuse und dem zu dieser Kathete gehörenden
+    Hypotenusenabschnitt.
+    \begin{align*}
+        a^2 & = p\cdot c, \\
+        b^2 & = q\cdot c.
+    \end{align*}
+    \tcblower
+    \centering
+    \begin{tikzpicture}[scale=.61,font=\small]
+        \flaechendreieck
+        \kathetenquadrate
+        \draw[fill=orange!15] (A) rectangle (3.2,-5);
+        \draw[fill=blue!10] (D) rectangle (5,-5);
+        \draw (C)--(D);
+        \path (A)--node[above] {\(q\)} (D)--node[above] {\(p\)} (B);
+        \node at (1.6,-2.5) {\(q\cdot c\)};
+        \node at (4.1,-2.5) {\(p\cdot c\)};
+        \dreiecksrand
+    \end{tikzpicture}
+\end{satz}
+
+Die beiden Rechtecke bilden zusammen das Quadrat über der Hypotenuse.
+So folgt aus dem Kathetensatz unmittelbar der Satz von Pythagoras.
+\[
+    a^2+b^2=p\cdot c+q\cdot c=(p+q)\cdot c=c^2
+\]
+
+\begin{bsp}{Seitenlängen und Höhe aus den Hypotenusenabschnitten}{hypotenusenabschnitte}
+    \begin{minipage}{.53\linewidth}
+        Im rechtwinkligen Dreieck \(ABC\) gilt \(p=6\,\mathrm{cm}\) und
+        \(q=24\,\mathrm{cm}\). Wie lang sind die drei Seiten und die Höhe
+        auf die Hypotenuse?
+    \end{minipage}\hfill
+    \begin{minipage}{.45\linewidth}
+        \centering
+        \begin{tikzpicture}[font=\small,scale=1.06]
+            \draw (0,0) node[left] {\(A\)}--node[above] {\(q\)} (4,0)
+            node[below] {\(D\)}--node[above] {\(p\)} (5,0) node[right] {\(B\)}
+            --node[above right] {\(a\)} (4,2) node[above] {\(C\)}
+            --node[above left] {\(b\)} cycle;
+            \draw (4,2)--node[left] {\(h\)} (4,0);
+            \pic[rotate=206.565] at (4,2) {rechterWinkel};
+            \pic[rotate=90] at (4,0) {rechterWinkel};
+            \node[below] at (2.5,0) {\(c\)};
+        \end{tikzpicture}
+    \end{minipage}
+    \karofeld{3}
+    % Aus dem Höhensatz und der Zerlegung der Hypotenuse erhalten wir
+    % \begin{align*}
+    %     h & = \sqrt{pq}=\sqrt{6\cdot24}\,\mathrm{cm}=12\,\mathrm{cm}, \\
+    %     c & = p+q=(6+24)\,\mathrm{cm}=30\,\mathrm{cm}.
+    % \end{align*}
+    % Mit dem Kathetensatz berechnen wir die beiden Katheten.
+    % \begin{align*}
+    %     a & = \sqrt{pc}=\sqrt{180}\,\mathrm{cm}=6\sqrt{5}\,\mathrm{cm},  \\
+    %     b & = \sqrt{qc}=\sqrt{720}\,\mathrm{cm}=12\sqrt{5}\,\mathrm{cm}.
+    % \end{align*}
+\end{bsp}
+
+\clearpage
+\begin{ueb}{Strecken im rechtwinkligen Dreieck}{euklid-uebungen}
+    \begin{enumerate}
+        \item Berechnen Sie die fehlenden
+              Streckenlängen und geben Sie die Ergebnisse exakt an.
+              %   Dabei bezeichnet \(e\) eine beliebige positive Länge.
+
+              \medskip
+              \begin{minipage}{.62\linewidth}
+                  \centering
+                  \renewcommand{\arraystretch}{1.85}
+                  \setlength{\tabcolsep}{3pt}
+                  \begin{tabular}{c|*{6}{w{c}{1.12cm}|}}
+                         & \(u\)              & \(v\)              & \(w\) & \(x\)              & \(y\) & \(z\)              \\ \hline
+                      a) & \(2\,\mathrm{cm}\) & \(1\,\mathrm{cm}\) &       &                    &       &                    \\ \hline
+                      b) & \(4\,\mathrm{cm}\) &                    &       & \(3\,\mathrm{cm}\) &       &                    \\ \hline
+                      c) &                    & \(6\,\mathrm{cm}\) &       &                    &       & \(5\,\mathrm{cm}\) \\ \hline
+                      %   d) &                    &                    &       & \(2e\)             & \(3e\) &                    \\ \hline
+                  \end{tabular}
+              \end{minipage}\hfill
+              \begin{minipage}{.36\linewidth}
+                  \centering
+                  \begin{tikzpicture}[font=\small,scale=.93]
+                      \coordinate (L) at (0,0);
+                      \coordinate (R) at (4,0);
+                      \coordinate (T) at (4,3);
+                      \coordinate (H) at (2.56,1.92);
+                      \draw (L)--node[below] {\(u\)} (R)--node[right] {\(v\)} (T)
+                      --node[below right] {\(y\)} (H)--node[below right] {\(x\)} cycle;
+                      \path (L)--node[above left] {\(w\)} (T);
+                      \draw[blue!65!black] (R)--node[left] {\(z\)} (H);
+                      \pic[rotate=90] at (R) {rechterWinkel};
+                      \pic[rotate=216.87] at (H) {rechterWinkel};
+                  \end{tikzpicture}
+              \end{minipage}
+
+              \bigskip
+              % \item %\textbf{Knacknüsse nach Frommenwiler/Studer}
+
+              %   \begin{quote}\small
+              %       Pythagoras muss eine sehr bestimmende Persönlichkeit gewesen sein,
+              %       denn er begann seine Reden stets mit dem Satz:
+              %       «Nein, bei der Luft, die ich atme, nein, bei dem Wasser, das ich trinke,
+              %       ich gestatte keinen Widerspruch zu dem, was ich sage!»
+              %   \end{quote}
+              %   \item \begin{minipage}[t]{.49\linewidth}
+              %             Die Kreisbögen haben den Radius \(s\). Ihre Mittelpunkte
+              %             sind die beiden Endpunkte der Grundseite.
+              %             Berechnen Sie \(x\)
+              %             \begin{enumerate}[label=\alph*),leftmargin=*,nosep]
+              %                 \item für \(s=75\,\mathrm{cm}\) und \(p=12\,\mathrm{cm}\),
+              %                 \item allgemein für \(s\) und \(p\).
+              %             \end{enumerate}
+              %         \end{minipage}\hfill
+              %         \begin{minipage}[t]{.49\linewidth}
+              %             \vspace{-\baselineskip}\centering
+              %             \begin{tikzpicture}[font=\small,scale=1.04]
+              %                 \coordinate (T) at (2.5,{sqrt(3.3^2-2.5^2)});
+              %                 \draw[gray] (3.3,0) arc (0:61:3.3)
+              %                 (1.7,0) arc (180:119:3.3);
+              %                 \draw (0,0)--node[above left] {\(s\)} (T)
+              %                 --node[above right] {\(s\)} (5,0)--cycle;
+              %                 \draw[blue!65!black,thick] (1.7,0)--node[right] {\(x\)} (T);
+              %                 \draw[thin] (1.7,0)--++(0,-.62) (3.3,0)--++(0,-.62);
+              %                 \draw[<->,>=Stealth] (1.7,-.46)--node[fill=blue!5] {\(p\)} (3.3,-.46);
+              %                 \foreach \x in {0,1.7,3.3,5}{\fill (\x,0) circle (1.4pt);}
+              %             \end{tikzpicture}
+              %         \end{minipage}
+
+        \item \begin{minipage}[t]{.43\linewidth}
+                  Der linke Hypotenusenabschnitt ist ein Drittel so lang
+                  wie die Kathete \(b\). Drücken Sie \(a\) durch \(b\) aus.
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.55\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[scale=.76,font=\small]
+                      \coordinate (T) at (1,{sqrt(8)});
+                      \draw (0,0)--node[above left] {\(b\)} (T)
+                      --node[above right] {\(a\)} (9,0)--cycle;
+                      \draw (T)--(1,0);
+                      \path (0,0)--node[below] {\(\frac b3\)} (1,0);
+                      \pic[rotate=250.529] at (T) {rechterWinkel};
+                      \pic[rotate=90] at (1,0) {rechterWinkel};
+                  \end{tikzpicture}
+              \end{minipage}
+
+        \item \begin{minipage}[t]{.49\linewidth}
+                  Der Kreis mit Mittelpunkt \(M\) hat den Radius
+                  \(3\,\mathrm{cm}\). Die Strecke \(AC\) ist ein Durchmesser.
+                  Es gilt \(\overline{AD}=4.7\,\mathrm{cm}\) und
+                  \(\overline{EF}=2.7\,\mathrm{cm}\).
+                  Berechnen Sie \(\overline{EB}\).
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.49\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[scale=.76,font=\small]
+                      \pgfmathsetmacro{\xf}{4.7^2/6-3}
+                      \pgfmathsetmacro{\xe}{\xf-2.7}
+                      \coordinate (M) at (0,0);
+                      \coordinate (A) at (-3,0);
+                      \coordinate (C) at (3,0);
+                      \coordinate (E) at (\xe,0);
+                      \coordinate (F) at (\xf,0);
+                      \coordinate (B) at (\xe,{-sqrt(9-(\xe)^2)});
+                      \coordinate (D) at (\xf,{sqrt(9-\xf^2)});
+                      \draw (M) circle (3) (A)--(D)--(C)--cycle (D)--(F);
+                      \draw[blue!65!black,thick] (E)--(B);
+                      \pic[rotate=-90] at (E) {rechterWinkel};
+                      \pic at (F) {rechterWinkel};
+                      \foreach \V/\pos in {A/left,B/below,C/right,D/above,E/above,F/below,M/below}{
+                              \fill (\V) circle (1.4pt) node[\pos] {\(\V\)};
+                          }
+                  \end{tikzpicture}
+              \end{minipage}
+
+        \item \textbf{Challenge}\quad Beweisen Sie den ``reziproken Pythagoras''.
+
+              %   \begin{satz}[sidebyside,righthand width=6.6cm]{Reziproker Pythagoras}{reziproker-pythagoras}
+              %       Im rechtwinkligen Dreieck mit den Katheten \(a\) und \(b\) und der
+              %       Höhe \(h\) auf die Hypotenuse gilt
+              %       \[
+              %           \frac{1}{a^2}+\frac{1}{b^2}=\frac{1}{h^2}.
+              %       \]
+              %       \tcblower
+              %       \centering\euklidDreieck
+              %   \end{satz}
+              \begin{satz}{Reziproker Pythagoras}{reziproker-pythagoras}
+                  Im rechtwinkligen Dreieck mit den Katheten \(a\) und \(b\) und der
+                  Höhe \(h\) auf die Hypotenuse gilt
+                  \[
+                      \frac{1}{a^2}+\frac{1}{b^2}=\frac{1}{h^2}.
+                  \]
+              \end{satz}
+
+              \begin{enumerate}[label=\alph*)]
+                  \item Beweisen Sie zunächst, dass \(a\cdot b=c\cdot h\) gilt.
+                  \item Lösen Sie die Gleichung aus a) nach \(c\) auf und setzen Sie den
+                        erhaltenen Term in \(a^2+b^2=c^2\) ein.
+                  \item Formen Sie die Gleichung aus b) so um, dass Sie den reziproken
+                        Pythagoras erhalten.
+                  \item Geschafft? Fragen Sie Ihren Mathematiklehrer nach dem Video
+                        zum Beweis des Basler Problems.
+              \end{enumerate}
+
+
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+
+
+\subsubsection*{Lösungen}
+\begin{enumerate}
+    \item Alle Längen in a) bis c) sind in cm angegeben.
+          \begin{enumerate}
+              \item \(w=\sqrt5,\quad x=\frac{4\sqrt5}{5},\quad
+                    y=\frac{\sqrt5}{5},\quad z=\frac{2\sqrt5}{5}\)
+              \item \(v=\frac{4\sqrt7}{3},\quad w=\frac{16}{3},\quad
+                    y=\frac73,\quad z=\sqrt7\)
+              \item \(u=\frac{30\sqrt{11}}{11},\quad w=\frac{36\sqrt{11}}{11},\quad
+                    x=\frac{25\sqrt{11}}{11},\quad y=\sqrt{11}\)
+                    %   \item \(u=\sqrt{10}\,e,\quad v=\sqrt{15}\,e,\quad w=5e,\quad z=\sqrt6\,e\)
+          \end{enumerate}
+          %  \item a) \(x=30\,\mathrm{cm}\)\qquad b) \(x=\sqrt{ps}\)
+    \item \(a=2\sqrt2\,b\)
+
+    \item \(\overline{EB}\approx2.22\,\mathrm{cm}\)
+\end{enumerate}
 \endgroup
