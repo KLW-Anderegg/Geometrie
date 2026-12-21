@@ -1,0 +1,560 @@
+\begingroup
+\setlength{\parskip}{.4em}
+\section{Stereometrie}
+Das Wort \emph{Stereometrie} setzt sich aus den Wörtern \emph{Stereo} (Raum)
+und \emph{Metrie} (Mass, Messung) zusammen. In der Stereometrie berechnen
+wir Volumen und Oberfläche von Körpern.
+
+\subsection{Einführung -- bekannte Körper und deren Masse}
+Einige Körper haben Sie bereits in der Sekundarschule kennengelernt.
+
+\textbf{Formelübersicht} nach der Formelsammlung «Fundamentum»
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\newcommand{\quaderbild}[4]{%
+    \begin{tikzpicture}[baseline=(current bounding box.center),font=\scriptsize]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (#1,0);
+        \coordinate (C) at (#1+.65,.4);
+        \coordinate (D) at (.65,.4);
+        \fill[cyan!20] (A)--(B)--(C)--(D)--cycle;
+        \draw[dashed] (A)--(D)--(C) (D)--++(0,#2);
+        \draw (A)--node[below] {\(a\)} (B)--node[below right] {\(#3\)} (C)
+        --node[right] {\(#4\)} ++(0,#2)--++(-#1,0)--++(-.65,-.4)--cycle;
+        \draw (B)--++(0,#2)--++(.65,.4) (B)++(0,#2)--++(-#1,0);
+        \draw[red!75!black,thick] (0,#2)--node[above] {\(d\)} (C);
+    \end{tikzpicture}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+    \(V\) Volumen & \(G\) Grundfläche & \(M\) Mantelfläche & \(D\) Deckfläche & \(S\) Oberfläche\\
+    \(h\) Körperhöhe & \(d\) Raumdiagonale & \(r\) Kreisradius &
+    \multicolumn{2}{l}{\(a,b,c\) Kantenlängen}\\
+    \multicolumn{3}{l}{\(S_1,\dots,S_n\) Flächeninhalte der Seitenflächen} &
+    \multicolumn{2}{l}{\(n\) Anzahl der Seitenflächen}
+\end{tabular*}\par\medskip
+\begin{tabular}{@{}p{.48\linewidth}|p{.48\linewidth}@{}}
+    \hline
+    \textbf{Würfel}                                     & \textbf{Quader}                \\[4pt]
+    \quaderbild{1.35}{1.35}{a}{a}\quad
+    \(\begin{aligned}
+          d & =\sqrt{3}\,a \\ G&=D=a^2\\ S&=6a^2\\ V&=a^3
+      \end{aligned}\) &
+    \quaderbild{1.65}{1.85}{b}{c}\quad
+    \(\begin{aligned}
+          d & =\sqrt{a^2+b^2+c^2} \\ G&=D=ab\\
+          S & =2(ab+ac+bc)        \\ V&=abc
+      \end{aligned}\)                                              \\[6pt]\hline
+    \textbf{Prisma}                                     & \textbf{Gerader Kreiszylinder} \\[4pt]
+    \begin{tikzpicture}[baseline=(current bounding box.center),font=\scriptsize]
+        \fill[cyan!20] (0,.25)--(1,0)--(2,.25)--(1.6,.8)--(.4,.8)--cycle;
+        \draw[fill=green!20] (1,0)--(2,.25)--(2,1.55)--(1,1.3)--cycle;
+        \draw[dashed] (0,.25)--(.4,.8)--(1.6,.8)--(2,.25)
+        (.4,.8)--(.4,2.1) (1.6,.8)--(1.6,2.1);
+        \draw (1,0)--(0,.25)--(0,1.55)--(1,1.3)--(2,1.55)--(1.6,2.1)--(.4,2.1)--(0,1.55);
+        \draw[<->] (-.15,.25)--node[left] {\(h\)} (-.15,1.55);
+        \node at (.67,.45) {\(G\)};
+        \node at (1.34,1.06) {\(S_1\)};
+    \end{tikzpicture}
+    \(\begin{aligned}
+          S & =2G+S_1+\dots+S_n \\ V&=Gh
+      \end{aligned}\)                  &
+    \begin{tikzpicture}[baseline=(current bounding box.center),font=\scriptsize]
+        \fill[cyan!20] (0,0) ellipse (.9 and .3);
+        \draw[dashed] (.9,0) arc (0:180:.9 and .3);
+        \draw (-.9,1.6)--(-.9,0) arc (180:360:.9 and .3)--(.9,1.6)
+        (0,1.6) ellipse (.9 and .3);
+        \draw (0,1.6)--node[left] {\(h\)} (0,0)--node[above=3pt] {\(r\)} (.9,0);
+    \end{tikzpicture}\quad
+    \(\begin{aligned}
+          M & =2\pi rh     \\ S&=2\pi r^2+2\pi rh\\
+            & =2\pi r(r+h) \\ V&=\pi r^2h
+      \end{aligned}\)                                         \\[10pt]\hline
+\end{tabular}
+\endgroup
+
+\begin{ueb}{Bekannte Körper}{bekannte-koerper}
+    \begin{enumerate}
+        \item \begin{minipage}[t]{.62\linewidth}
+                  Das Volumen des dargestellten Hauses beträgt \(600\,\mathrm{m}^3\).
+                  Die Dicke der Dachflächen wurde dabei nicht berücksichtigt.
+                  Wie hoch ist das Haus vom Boden bis zum Dachfirst?
+
+                  \(a=10\,\mathrm{m},\quad b=8\,\mathrm{m},\quad c=6\,\mathrm{m}\)
+              \end{minipage}\hfill
+              \begin{tikzpicture}[baseline=2.3cm,thick,scale=.85]
+                  \draw[fill=gray!8] (0,0)--node[below] {\(a\)} (2.8,-.45)
+                  --node[below] {\(b\)} (5,.35)--node[right] {\(c\)} (5,2.15)
+                  --(3.9,2.65)--(2.8,1.35)--(0,1.8)--cycle;
+                  \draw (2.8,-.45)--(2.8,1.35)--(5,2.15);
+                  \draw[fill=gray!25] (0,1.8)--(2.8,1.35)--(3.9,2.65)--(1.1,3.1)--cycle;
+              \end{tikzpicture}
+        \item Ein \(5\,\mathrm{m}\) langes zylindrisches Wasserleitungsrohr aus Eisen hat
+              den Innendurchmesser \(2.2\,\mathrm{cm}\) und den Aussendurchmesser
+              \(2.6\,\mathrm{cm}\). \(1\,\mathrm{cm}^3\) Eisen wiegt \(7.8\,\mathrm{g}\).
+              Wie schwer ist das Rohr?
+        \item Bei einer zylindrischen Kerze mit \(8\,\mathrm{cm}\) Durchmesser verbrennen
+              in einer Stunde etwa \(30\,\mathrm{cm}^3\) Wachs. Auf ihrer Verpackung
+              stand, dass sie mindestens 120 Stunden lang brennen werde.
+              Wie hoch ist die Kerze?
+    \end{enumerate}
+
+\end{ueb}
+\endgroup
+
+\clearpage
+\subsubsection*{Lösungen}
+\begin{enumerate}
+    \item \(9\,\mathrm{m}\)
+    \item \(1872\pi\,\mathrm{g}\)
+    \item \(\dfrac{225}{\pi}\,\mathrm{cm}\)
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsection{Pyramide}
+\begingroup
+\tikzset{
+    koerper/.style={line join=round,semithick,font=\small},
+    verdeckt/.style={dashed,thin},
+    mass/.style={<->,>=Stealth,thin,font=\footnotesize},
+    grund/.style={fill=cyan!15},
+    schnitt/.style={fill=orange!30}
+}
+
+\begin{definition}{Pyramide}{pyramide}
+    \begin{minipage}{.59\linewidth}
+        Verbindet man alle Ecken eines \(n\)-Ecks mit einem Punkt \(S\),
+        der ausserhalb der Ebene des \(n\)-Ecks liegt, so entsteht eine
+        \textbf{Pyramide}. Das \(n\)-Eck ist die \textbf{Grundfläche}
+        und \(S\) die \textbf{Spitze} der Pyramide.
+
+        Die \textbf{Mantelfläche} besteht aus den \(n\) Dreiecken mit der
+        gemeinsamen Ecke \(S\). Der Abstand von \(S\) zur Ebene der
+        Grundfläche heisst \textbf{Höhe} der Pyramide.
+    \end{minipage}\hfill
+    \begin{tikzpicture}[koerper,baseline=(current bounding box.center)]
+        \coordinate (S) at (-.45,3.8);
+        \coordinate (A) at (-2,.1);
+        \coordinate (B) at (-1,-.8);
+        \coordinate (C) at (.4,-1.2);
+        \coordinate (D) at (1.9,-.2);
+        \coordinate (E) at (1.3,1.2);
+        \fill[grund] (A)--(B)--(C)--(D)--(E)--cycle;
+        \draw (A)--(B)--(C)--(D)--(E);
+        \draw[verdeckt] (A)--(E);
+        \foreach \p in {A,B,C,D,E} \draw (\p)--(S);
+        \draw[thin] (S) node[above] {\(S\)} --node[right] {\(h\)}
+        (-.45,0) circle (1.4pt);
+    \end{tikzpicture}
+\end{definition}
+
+\begin{definition}{Regelmässige Pyramide}{regelmaessige-pyramide}
+    \begin{minipage}{.59\linewidth}
+        Ist die Grundfläche ein regelmässiges \(n\)-Eck und liegt \(S\)
+        auf dem Lot durch dessen Mittelpunkt \(M\), so spricht man von
+        einer \textbf{regelmässigen \(n\)-seitigen Pyramide}.
+
+        Die Abbildung zeigt eine regelmässige sechsseitige Pyramide.
+    \end{minipage}\hfill
+    \begin{tikzpicture}[koerper,baseline=(current bounding box.center)]
+        \coordinate (S) at (0,3.5);
+        \foreach \i in {0,...,5}
+        \coordinate (P\i) at ({2*cos(60*\i)},{.9*sin(60*\i)});
+        \fill[grund] (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--cycle;
+        \foreach \i/\j in {0/3,1/4,2/5} \draw[gray,thin] (P\i)--(P\j);
+        \draw[verdeckt] (P0)--(P1)--(P2)--(P3) (P1)--(S)--(P2);
+        \draw (P3)--(P4)--(P5)--(P0);
+        \foreach \i in {0,3,4,5} \draw (P\i)--(S);
+        \draw[thin] (S) node[above] {\(S\)} --node[right] {\(h\)} (0,0)
+        circle (1.4pt) node[below] {\(M\)};
+    \end{tikzpicture}
+\end{definition}
+
+\subsubsection*{Wie berechnet man das Volumen einer Pyramide?}
+Die Herleitung der Volumenformel ist bei einer Pyramide etwas schwieriger
+als bei einem Zylinder oder einem Prisma. Wir gehen in drei Schritten vor.
+\begin{enumerate}
+    \item Wir zeigen, dass dreiseitige Pyramiden mit kongruenten
+          Grundflächen und gleicher Höhe das gleiche Volumen haben.
+    \item Damit leiten wir eine Volumenformel für dreiseitige Pyramiden her.
+    \item Aus dieser Formel gewinnen wir eine allgemeine Volumenformel
+          für \(n\)-seitige Pyramiden.
+\end{enumerate}
+
+\clearpage
+\subsubsection*{1. Gleiche Volumina bei kongruenten Grundflächen und gleicher Höhe}
+Seien \(ABCS_1\) und \(DEFS_2\) zwei gleich hohe Pyramiden mit kongruenten
+Grundflächen \(ABC\cong DEF\). Wir stellen uns vor, dass beide Grundflächen
+in derselben Ebene \(\varepsilon\) liegen. Eine zu \(\varepsilon\) parallele
+Ebene im Abstand \(h'\) von den Spitzen schneidet die Pyramiden in den
+Dreiecken \(A'B'C'\) und \(D'E'F'\).
+
+\begin{center}
+    \begin{tikzpicture}[koerper]
+        \draw[gray!70,fill=gray!4] (-.8,-.3) node[above right] {\(\varepsilon\)}
+        --(12.6,-.3)--(14.3,2.65)--(.9,2.65)--cycle;
+        \foreach \a/\b/\c/\i/\x/\dir in {A/B/C/1/4/1,D/E/F/2/10/-1}{
+                \begin{scope}[shift={(\x,0)},xscale=\dir]
+                    \coordinate (S) at (0,5.8);
+                    \coordinate (a) at (-1.4,.2);
+                    \coordinate (b) at (2.3,1.6);
+                    \coordinate (c) at (-2.3,2.4);
+                    \fill[grund] (a)--(b)--(c)--cycle;
+                    \draw (c)--(a)--(b) (b)--(S)--(c);
+                    \draw[verdeckt] (c)--(b);
+                    \foreach \p in {a,b,c} \path (S)--coordinate[pos=.45] (\p') (\p);
+                    \draw[schnitt] (a')--(b')--(c')--cycle;
+                    \draw (S)--(a);
+                    \draw[thin] (S) node[above] {\(S_{\i}\)} --(0,1.1) circle (1.3pt);
+                    \node[below] at (a) {\(\a\)};
+                    \node[below] at (b) {\(\b\)};
+                    \node[anchor={90-90*\dir}] at (c) {\(\c\)};
+                    \node[anchor={90-45*\dir}] at (a') {\(\a'\)};
+                    \node[anchor={270-45*\dir}] at (b') {\(\b'\)};
+                    \node[anchor={270+45*\dir}] at (c') {\(\c'\)};
+                    \node at (-.7,1.25) {\(G\)};
+                    \node[font=\scriptsize] at (-.36,3.78) {\(G'_{\i}\)};
+                \end{scope}
+            }
+        \foreach \y in {1.1,3.685,5.8} \draw[verdeckt,gray] (4,\y)--(10,\y);
+        \draw[mass] (6.7,5.8)--node[left] {\(h'\)} (6.7,3.685);
+        \draw[mass] (7.3,5.8)--node[right] {\(h\)} (7.3,1.1);
+    \end{tikzpicture}
+\end{center}
+
+\textbf{Behauptung}\quad \(A'B'C'\cong D'E'F'\).
+
+\textbf{Beweis}\quad Das Dreieck \(A'B'C'\) ist das Bild von \(ABC\)
+unter einer zentrischen Streckung mit Zentrum \(S_1\) und Streckungsfaktor
+\(k=\frac{h'}{h}\). Ebenso entsteht \(D'E'F'\) aus \(DEF\) durch eine
+zentrische Streckung mit Zentrum \(S_2\) und demselben Faktor \(k\).
+Da die Grundflächen kongruent sind, sind auch ihre Bilder kongruent. \hfill\(\square\)
+
+Das gilt für jede Wahl von \(h'\). Die Querschnitte sind also auf jeder
+Höhe kongruent. Stellen wir uns die Pyramiden aus dünnen Schichten aufgebaut
+vor, so entsprechen einander auf jeder Höhe zwei gleich grosse Schichten.
+Daher sind die Volumina gleich.
+
+\begin{center}
+    \begin{tikzpicture}[koerper]
+        % Derselbe Stapel, seitlich verschoben und um die Hochachse gedreht.
+        \foreach \stapel in {0,1,2}{
+                % Sieben Farben mit je fünf einzeln gezeichneten Blättern.
+                \foreach \farbe [count=\blocknr from 0] in {red,orange,yellow,green,cyan,blue,violet}{
+                        \foreach \blatt in {0,...,4}{
+                                \pgfmathtruncatemacro{\nr}{5*\blocknr+\blatt}
+                                \pgfmathsetmacro{\winkel}{\stapel==2 ? 2.15*\nr : 9}
+                                \begin{scope}[shift={({5*\stapel+(\stapel==1 ? .034*\nr : 0)},.064*\nr)}]
+                                    \foreach \j/\x/\y in {0/-1.3/-.95,1/1.3/-.95,2/1.3/.95,3/-1.3/.95}{
+                                            \coordinate (P\j) at ({\x*cos(\winkel)-\y*sin(\winkel)},
+                                            {.34*(\x*sin(\winkel)+\y*cos(\winkel))});
+                                        }
+                                    \foreach \a/\b in {3/0,0/1}{
+                                            \draw[draw=none,fill=\farbe!55]
+                                            (P\a)--(P\b)--([yshift=.64mm]P\b)--([yshift=.64mm]P\a)--cycle;
+                                        }
+                                    \draw[line width=.16pt,draw=\farbe!45!black!60,fill=\farbe!15]
+                                    ([yshift=.64mm]P0)--([yshift=.64mm]P1)--
+                                        ([yshift=.64mm]P2)--([yshift=.64mm]P3)--cycle;
+                                    \draw[line width=.18pt,black!45] (P3)--(P0)--(P1);
+                                \end{scope}
+                            }
+                    }
+            }
+    \end{tikzpicture}
+\end{center}
+Das Verschieben oder Drehen der einzelnen Blätter ändert das Volumen
+eines Papierstapels nicht. Für einen exakten Beweis bei Pyramiden brauchen
+wir noch etwas mehr Mathematik. In der vierten Klasse können wir das nachholen.
+
+\clearpage
+\setlength{\parskip}{.4em}
+\subsubsection*{2. Volumenformel für dreiseitige Pyramiden}
+Gegeben ist eine dreiseitige Pyramide \(ABCS\). Wie gross ist ihr Volumen?
+
+\textbf{Idee}\quad Wir ergänzen die Pyramide zu einem Prisma mit \(A'=S\).
+
+\begin{center}
+    \begin{tikzpicture}[koerper,scale=.88]
+        \newcommand{\prismapunkte}{%
+            \coordinate (A) at (0,.8);
+            \coordinate (B) at (1.4,0);
+            \coordinate (C) at (3.4,1.4);
+            \foreach \p in {A,B,C} \coordinate (\p') at ([xshift=.5cm,yshift=3.3cm]\p);
+        }
+        \prismapunkte
+        \draw[grund] (A)--(B)--(C)--(A')--cycle;
+        \draw[verdeckt] (A)--(C);
+        \draw (A')--(B);
+        \draw[thin] (B)--(B')--(A')--(C')--(B')--(C)--(C');
+        \node[left] at (A) {\(A\)};
+        \node[below] at (B) {\(B\)};
+        \node[right] at (C) {\(C\)};
+        \node[left] at (A') {\(S=A'\)};
+        \node[right,xshift=2pt] at (B') {\(B'\)};
+        \node[above] at (C') {\(C'\)};
+        \node at (2.1,4) {\(G\)};
+        \node at (1.65,.85) {\(G\)};
+
+        % Die drei Teilkörper in derselben Blickrichtung.
+        \begin{scope}[xshift=5cm]
+            \prismapunkte
+            \draw[grund] (A)--(B)--(C)--(A')--cycle;
+            \draw (B)--(A');
+            \draw[verdeckt] (A)--(C);
+            \node at (.85,1.55) {I};
+        \end{scope}
+        \begin{scope}[xshift=7.85cm,yshift=-.3cm]
+            \prismapunkte
+            \draw[schnitt] (A')--(B')--(C)--(B)--cycle;
+            \draw (B)--(B');
+            \draw[verdeckt] (A')--(C);
+            \node at (2.32,1.72) {III};
+        \end{scope}
+        \begin{scope}[xshift=10.1cm,yshift=.2cm]
+            \prismapunkte
+            \draw[fill=green!15] (A')--(C')--(C)--cycle;
+            \draw (A')--(B')--(C') (B')--(C);
+            \node at (2.95,3.25) {II};
+        \end{scope}
+    \end{tikzpicture}
+\end{center}
+
+Das Prisma \(ABCA'B'C'\) zerfällt in die Pyramiden
+I (\(ABCA'\)), II (\(A'B'C'C\)) und III (\(A'B'BC\)).
+Für ihre Volumina gilt
+\begin{itemize}[itemsep=.7cm,topsep=.35cm]
+    \item \(V_{\mathrm I}=V_{\mathrm{III}}\), weil \hrulefill
+    \item \(V_{\mathrm{II}}=V_{\mathrm{III}}\), weil \hrulefill
+\end{itemize}
+Somit ist \(V_{\mathrm I}=V_{\mathrm{II}}=V_{\mathrm{III}}\).
+Das Volumen von \(ABCS\) beträgt also ein Drittel des Prismenvolumens.
+\[
+    V_{\mathrm I}=\frac13 V_{\text{Prisma}}=\frac13 Gh
+\]
+
+\subsubsection*{3. Die allgemeine Volumenformel für Pyramiden}
+\begin{minipage}{.33\linewidth}
+    \begin{tikzpicture}[koerper,scale=1.0]
+        \coordinate (S) at (-.5,3.9);
+        \coordinate (M) at (0,0);
+        \foreach \i in {0,...,6}
+        \coordinate (P\i) at ({2.1*cos(51.43*\i-15)},{1.15*sin(51.43*\i-15)});
+        \fill[grund] (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+        \draw (P4)--(P5)--(P6)--(P0)--(P1);
+        \draw[verdeckt] (P1)--(P2)--(P3)--(P4) (P2)--(S)--(P3);
+        \foreach \i in {0,1,4,5,6} \draw (S)--(P\i);
+        \foreach \i in {0,...,6} \draw[verdeckt] (M)--(P\i);
+        \draw[verdeckt] (M)--(S);
+        \draw[thin] (S) node[above] {\(S\)} --node[left] {\(h\)} (-.5,.1) circle (1pt);
+        \foreach \i/\j/\k in {0/1/1,1/2/2,6/0/n}
+        \node[font=\scriptsize] at (barycentric cs:M=1,P\i=1,P\j=1) {\(G_{\k}\)};
+    \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.65\linewidth}
+    Die Zerlegung des Prismas lässt sich nicht direkt auf Pyramiden mit mehr
+    als drei Grundkanten übertragen. Wir können aber die Grundfläche von einem
+    inneren Punkt aus in \(n\) Dreiecke zerlegen.
+
+    So entstehen \(n\) dreiseitige Pyramiden mit derselben Höhe \(h\).
+    Für das gesamte Volumen gilt
+    \[
+        \begin{aligned}
+            V & =\tfrac13 G_1 h+\tfrac13 G_2 h+\dots+\tfrac13 G_n h \\
+              & =\tfrac13(G_1+G_2+\dots+G_n)h                       \\
+              & =\boxed{\tfrac13 Gh}.
+        \end{aligned}
+    \]
+\end{minipage}
+
+\clearpage
+\begin{ueb}{Volumen von Pyramiden und zusammengesetzten Körpern}{pyramiden-volumen}
+    \begin{enumerate}[start=1]
+        \item Der Schrägriss und der Grundriss zeigen ein \(1.2\,\mathrm{m}\)
+              hohes Zelt. Berechnen Sie sein Volumen.
+              \begin{center}
+                  \begin{tikzpicture}[koerper,scale=.93]
+                      % Schrägriss in Metern: Länge, Breite, Höhe
+                      \begin{scope}[x={(1.15cm,.625cm)},y={(2.4cm,.08cm)},z={(0cm,2cm)}]
+                          \coordinate (A) at (0,0,0);
+                          \coordinate (B) at (0,1.25,0);
+                          \coordinate (C) at (2,1.25,0);
+                          \coordinate (D) at (2,0,0);
+                          \coordinate (E) at (0,.625,1.2);
+                          \coordinate (F) at (2,.625,1.2);
+                          \coordinate (L) at (-.5,.625,0);
+                          \coordinate (R) at (2.5,.625,0);
+                          \draw[grund] (A)--(L)--(B)--(C)--(F)--(E)--cycle;
+                          \draw (L)--(E)--(B);
+                          \draw[verdeckt] (A)--(D)--(R)--(C) (R)--(F);
+                      \end{scope}
+                      \begin{scope}[shift={(7.5,.55)},scale=2,font=\scriptsize]
+                          \draw[grund] (0,0)--(2,0)--(2.5,.625)--(2,1.25)--(0,1.25)--(-.5,.625)--cycle;
+                          \draw (0,0)--(0,1.25) (2,0)--(2,1.25) (-.5,.625)--(2.5,.625);
+                          \foreach \x/\y in {-.5/.625,0/0,2/0,2.5/.625}
+                          \draw[verdeckt] (\x,\y)--(\x,-.32);
+                          \foreach \x/\z/\t in {-.5/0/{0.5},0/2/2,2/2.5/{0.5}}
+                          \draw[mass] (\x,-.22)--node[below,font=\scriptsize] {\(\t\,\mathrm{m}\)} (\z,-.22);
+                          \foreach \y in {0,1.25} \draw[verdeckt] (0,\y)--(-.85,\y);
+                          \draw[mass] (-.78,0)--node[left,rotate=90,anchor=south] {\(1.25\,\mathrm{m}\)} (-.78,1.25);
+                      \end{scope}
+                  \end{tikzpicture}
+              \end{center}
+
+        \item Das Hausdach entsteht aus zwei geraden Prismen, die sich schneiden.
+              Berechnen Sie das Volumen des Körpers und den Inhalt der Dachfläche.
+              \begin{center}
+                  \begin{tikzpicture}[koerper,scale=.93]
+                      \draw[grund] (0,0)--(1.5,4.25)--(5.5,4.25)--(7,5)--(8,4.25)
+                      --(9.5,4.25)--(11,1.5)--(8,0)--cycle;
+                      \draw[fill=white] (0,0)--(4,3.5)--(8,0)--cycle
+                      (8,0)--(9.5,4.25)--(11,1.5)--cycle;
+                      \draw (4,3.5)--(5.5,4.25)--(8,0) (5.5,4.25)--(8,4.25);
+                      \draw[mass] (4,0)--node[fill=white,rotate=90] {\(3.5\,\mathrm{m}\)} (4,3.5);
+                      \draw[mass] (9.5,.75)--node[fill=white,rotate=90] {\(3.5\,\mathrm{m}\)} (9.5,4.25);
+                      \draw[mass] (0,-.35)--node[fill=blue!5] {\(8\,\mathrm{m}\)} (8,-.35);
+                      \draw[mass] (8.4,-.1)--node[sloped,fill=blue!5] {\(6\,\mathrm{m}\)} (11.4,1.4);
+                  \end{tikzpicture}
+              \end{center}
+
+        \item \begin{minipage}[t]{.59\linewidth}
+                  Verbindet man benachbarte Kantenmittelpunkte eines Würfels durch
+                  Strecken, so entsteht ein \textbf{Kuboktaeder}.
+                  \begin{enumerate}[label=\alph*)]
+                      \item Der Würfel hat die Kantenlänge \(2\,\mathrm{cm}\).
+                            Welches Volumen hat das Kuboktaeder?
+                      \item \textbf{Schwieriger!} Die Kantenlänge eines Kuboktaeders
+                            ist \(a\). Drücken Sie sein Volumen durch \(a\) aus.
+                  \end{enumerate}
+              \end{minipage}\hfill
+              \begin{tikzpicture}[koerper,baseline=3.6cm]
+                  \draw[grund] (0,1.6)--(.8,3.6)--(3.2,4)--(4,3.6)--(4.8,2.4)
+                  --(4,.4)--(1.6,0)--cycle;
+                  \draw[fill=white] (0,1.6)--(1.6,3.2)--(3.2,1.6)--(1.6,0)--cycle
+                  (.8,3.6)--(1.6,3.2)--(4,3.6)--(3.2,4)--cycle
+                  (3.2,1.6)--(4,3.6)--(4.8,2.4)--(4,.4)--cycle;
+                  \draw[thin,black!70] (0,0) rectangle (3.2,3.2)
+                  (0,3.2)--(1.6,4)--(4.8,4)--(4.8,.8)--(3.2,0)
+                  (3.2,3.2)--(4.8,4);
+                  \draw[verdeckt,black!55] (0,0)--(1.6,.8)--(4.8,.8) (1.6,.8)--(1.6,4);
+              \end{tikzpicture}
+              \tcbbreak
+        \item Ein \textbf{regulärer Tetraeder} ist eine dreiseitige Pyramide,
+              deren vier Flächen gleichseitige Dreiecke sind. Der Höhenfusspunkt
+              \(F\) liegt im Schwerpunkt des Grundflächendreiecks.
+              \begin{center}
+                  \begin{tikzpicture}[koerper]
+                      \coordinate (A) at (0,0);
+                      \coordinate (B) at (5,0);
+                      \coordinate (C) at (4.5,2.1);
+                      \coordinate (F) at (barycentric cs:A=1,B=1,C=1);
+                      \coordinate (S) at ([yshift=4.1cm]F);
+                      \fill[grund] (A)--(B)--(C)--cycle;
+                      \draw (A)--(B)--(C)--(S)--cycle (S)--(B);
+                      \draw[verdeckt] (A)--(C);
+                      \foreach \p/\q/\r/\i/\pos in {A/B/C/a/right,B/A/C/b/above left,C/A/B/c/below}{
+                              \path (\q)--coordinate[midway] (M) (\r);
+                              \draw[densely dotted] (\p)--(M);
+                              \fill (M) circle (1.3pt) node[\pos] {\(M_{\i}\)};
+                          }
+                      \draw[verdeckt] (S)--(F);
+                      \foreach \p/\pos in {A/below left,B/below right,C/above right,S/above,F/right}
+                      \fill (\p) circle (1.3pt) node[\pos,fill=blue!5,inner sep=1pt] {\(\p\)};
+                  \end{tikzpicture}
+              \end{center}
+              \begin{enumerate}[label=\alph*)]
+                  \item Bestimmen Sie die Oberfläche und das Volumen eines
+                        regulären Tetraeders mit Kantenlänge \(2\,\mathrm{cm}\).
+                  \item Bestimmen Sie allgemein das Volumen aus der Kantenlänge \(s\).
+              \end{enumerate}
+
+        \item \textbf{Das Volumen eines Pyramidenstumpfs}
+
+              \begin{minipage}{.49\linewidth}
+                  Eine regelmässige vierseitige Pyramide \(ABCDS\) hat die Grundkante
+                  \(a=4\,\mathrm{dm}\) und die Höhe \(h=6\,\mathrm{dm}\).
+                  Auf halber Höhe \(\bigl(h'=\tfrac12 h\bigr)\) schneiden wir
+                  parallel zur Grundfläche die Pyramide \(A'B'C'D'S\) ab.
+                  Den Restkörper \(ABCDA'B'C'D'\) nennt man \textbf{Pyramidenstumpf}.
+              \end{minipage}\hfill
+              \begin{tikzpicture}[koerper,baseline=(current bounding box.center),scale=.95]
+                  \coordinate (A) at (0,0);
+                  \coordinate (B) at (3.6,-.3);
+                  \coordinate (C) at (5.6,1.9);
+                  \coordinate (D) at (2,2.2);
+                  \path (A)--coordinate[midway] (M) (C);
+                  \coordinate (S) at ([yshift=4.8cm]M);
+                  \foreach \p in {A,B,C,D,M} \path (S)--coordinate[midway] (\p') (\p);
+                  \fill[grund] (A)--(B)--(C)--(D)--cycle;
+                  \draw (A)--node[below] {\(a\)} (B)--node[below right] {\(a\)} (C)
+                  --(S)--(A);
+                  \draw[verdeckt] (A)--(D)--(C) (D)--(S);
+                  \fill[schnitt] (A')--(B')--(C')--(D')--cycle;
+                  \draw (A')--(B')--(C');
+                  \draw[verdeckt] (A')--(D')--(C');
+                  \draw (S)--(B);
+                  \draw[thin] (S) node[above] {\(S\)} --(M')--node[right] {\(h_S\)} (M);
+                  \foreach \p in {M,M'} \fill (\p) circle (1.6pt);
+                  \foreach \p/\pos in {A/left,B/right,C/right,D/left}{
+                          \node[\pos] at (\p) {\(\p\)};
+                          \node[\pos] at (\p') {\(\p'\)};
+                      }
+                  \node at (4,1.1) {\(G\)};
+                  \node at (3.35,3.4) {\(G'\)};
+                  \foreach \p/\x in {S/-.45,M/-.45,M'/.35}
+                  \draw[gray,thin] (\p)--(\x,0 |- \p);
+                  \draw[mass] (-.35,0 |- M)--node[left] {\(h\)} (-.35,0 |- S);
+                  \draw[mass] (.45,0 |- M')--node[left] {\(h'\)} (.45,0 |- S);
+              \end{tikzpicture}
+              \begin{enumerate}[label=\alph*)]
+                  \item Berechnen Sie das Volumen der abgeschnittenen Pyramide.
+                        In welchem Verhältnis stehen die Volumina von \(ABCDS\)
+                        und \(A'B'C'D'S\)?
+                  \item Wie gross ist das Volumen des Pyramidenstumpfs?
+              \end{enumerate}
+    \end{enumerate}
+\end{ueb}
+\endgroup
+
+\clearpage
+\subsubsection*{Lösungen}
+% \textbf{Übung \ref{uebng:pyramiden-volumen} -- Volumen von Pyramiden und zusammengesetzten Körpern}
+\begin{enumerate}[start=1]
+    \item \(V=\dfrac74\,\mathrm{m}^3\)
+    \item \(V=112\,\mathrm{m}^3,\quad O_{\text{Dach}}\approx68.8\,\mathrm{m}^2\)
+    \item \begin{enumerate}[label=\alph*)]
+              \item \(V=\dfrac{20}{3}\,\mathrm{cm}^3\)
+              \item \(V=\dfrac{5\sqrt{2}}{3}\,a^3\)
+          \end{enumerate}
+    \item Regulärer Tetraeder
+          \begin{enumerate}[label=\alph*)]
+              \item \(O=4\sqrt{3}\,\mathrm{cm}^2,\quad V=\dfrac{2\sqrt{2}}{3}\,\mathrm{cm}^3\)
+              \item \(V=\dfrac{\sqrt{2}}{12}\,s^3\)
+          \end{enumerate}
+    \item Pyramidenstumpf
+          \begin{enumerate}[label=\alph*)]
+              \item \(V=\dfrac13\cdot 4^2\cdot 6\,\mathrm{dm}^3=32\,\mathrm{dm}^3\).
+                    Die abgeschnittene Pyramide hat das Volumen
+                    \(V'=\bigl(\tfrac12\bigr)^3 V=4\,\mathrm{dm}^3\).
+                    Somit gilt \(V:V'=8:1\).
+              \item \(V_{\text{Stumpf}}=32\,\mathrm{dm}^3-4\,\mathrm{dm}^3=28\,\mathrm{dm}^3\).
+          \end{enumerate}
+\end{enumerate}
