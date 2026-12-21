@@ -511,7 +511,7 @@ Das Volumen von \(ABCS\) beträgt also ein Drittel des Prismenvolumens.
                   \draw (A')--(B')--(C');
                   \draw[verdeckt] (A')--(D')--(C');
                   \draw (S)--(B);
-                  \draw[thin] (S) node[above] {\(S\)} --(M')--node[right] {\(h_S\)} (M);
+                  \draw[thin] (S) node[above] {\(S\)} --(M')--node[left] {\(h_S\)} (M);
                   \foreach \p in {M,M'} \fill (\p) circle (1.6pt);
                   \foreach \p/\pos in {A/left,B/right,C/right,D/left}{
                           \node[\pos] at (\p) {\(\p\)};
@@ -558,3 +558,844 @@ Das Volumen von \(ABCS\) beträgt also ein Drittel des Prismenvolumens.
               \item \(V_{\text{Stumpf}}=32\,\mathrm{dm}^3-4\,\mathrm{dm}^3=28\,\mathrm{dm}^3\).
           \end{enumerate}
 \end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsection{Kugel}
+\begingroup
+\setlength{\parskip}{.5em}
+\tikzset{
+    kugelbild/.style={semithick,line join=round,font=\small},
+    hilfe/.style={thin,dashed,gray},
+    schnittlinie/.style={thick,red!75!black},
+    achse/.style={thin,dash dot}
+}
+
+\begin{definition}{Kugel und Sphäre}{kugel}
+    \begin{minipage}{.70\linewidth}
+        Die \textbf{Kugel} mit Mittelpunkt \(M\) und Radius \(r\) besteht
+        aus allen Punkten im Raum, deren Abstand von \(M\) höchstens \(r\)
+        beträgt. Die Punkte mit Abstand genau \(r\) bilden die
+        \textbf{Kugeloberfläche}, auch \textbf{Sphäre} genannt.
+
+        Schneidet eine Ebene die Kugel durch ihr Inneres, so entsteht eine
+        Kreisscheibe. Verläuft die Ebene durch \(M\), so hat der Schnittkreis
+        ebenfalls den Radius \(r\). Er heisst \textbf{Grosskreis} der Kugel.
+    \end{minipage}\hfill
+    \begin{tikzpicture}[kugelbild,baseline=(current bounding box.center)]
+        \draw (0,0) circle (1.8);
+        \draw[fill=cyan!12] (0,0) ellipse (1.8 and .45);
+        \draw[thick] (0,0)--node[right] {\(r\)} (60:1.8);
+        \fill (0,0) circle (1.4pt) node[below] {\(M\)};
+    \end{tikzpicture}
+\end{definition}
+
+Zur Herleitung der Volumenformel für die Kugel verwenden wir einen Satz
+der höheren Mathematik. Der italienische Mathematiker Bonaventura Cavalieri
+formulierte dieses Prinzip im 17.~Jahrhundert.
+
+\begin{satz}{Prinzip von Cavalieri}{cavalieri}
+    Liegen zwei Körper zwischen denselben parallelen Ebenen und schneidet
+    jede dazu parallele Ebene aus beiden Körpern gleich grosse Flächen
+    heraus, so haben die Körper das gleiche Volumen.
+\end{satz}
+
+\begin{center}
+    \begin{tikzpicture}[kugelbild]
+        \draw[gray,fill=gray!5] (-2.7,-.9) node[above right] {\(\varepsilon\)}
+        --(9,-.9)--(9.9,1)--(-1.8,1)--cycle;
+        % Quadratische und kreisförmige Querschnitte mit gleichem Flächeninhalt.
+        \foreach \x/\typ in {0/0,6/1}{
+                \begin{scope}[shift={(\x,0)}]
+                    \pgfmathsetmacro{\faktor}{\typ==0 ? sqrt(pi)/2 : 1}
+                    \foreach \y/\r/\name/\farbe in {0/1.65/G/white,1.45/1.12/G_1/cyan!20,2.9/.7/G_2/orange!35}{
+                            \pgfmathsetmacro{\w}{\r*\faktor}
+                            \coordinate (L\name) at (-\w,\y);
+                            \coordinate (R\name) at (\w,\y);
+                            \ifnum\typ=0
+                                \draw[fill=\farbe] (-\w,\y)--(0,{\y-.44*\w})--(\w,\y)--(0,{\y+.44*\w})--cycle;
+                            \else
+                                \draw[fill=\farbe] (0,\y) ellipse ({\w} and {.28*\w});
+                            \fi
+                            \ifnum\typ=0
+                                \draw[<-,thin] ({.35*\w},\y)--++(.95,.25)
+                                node[right] {\(\name\)};
+                            \else
+                                \node[font=\footnotesize] at (0,\y) {\(\name\)};
+                            \fi
+                        }
+                    \draw (LG)--(LG_1)--(LG_2) (RG)--(RG_1)--(RG_2);
+                    \ifnum\typ=0
+                        \draw (0,-.643)--(0,1.014)--(0,2.627);
+                    \fi
+                \end{scope}
+            }
+    \end{tikzpicture}
+\end{center}
+
+Bei den Pyramiden haben wir bereits einen Spezialfall verwendet. Dort waren
+die Schnittflächen sogar kongruent. Hier genügt es, dass sie denselben
+Flächeninhalt haben.
+
+\textbf{Idee}\quad Wir vergleichen eine Halbkugel mit Radius \(r\) mit einem
+Zylinder mit Grundkreisradius \(r\) und Höhe \(r\). Aus dem Zylinder schneiden
+wir einen Kegel heraus, dessen Grundfläche die Deckfläche des Zylinders ist
+und dessen Spitze im Mittelpunkt der Zylindergrundfläche liegt.
+
+\begin{center}
+    \begin{tikzpicture}[kugelbild]
+        \foreach \x in {0,6}{
+                \begin{scope}[shift={(\x,0)}]
+                    \fill[cyan!10] (0,0) ellipse (2 and .55);
+                    \draw (-2,0) arc (180:360:2 and .55);
+                    \draw[dashed] (2,0) arc (0:180:2 and .55);
+                    \fill (0,0) circle (1.3pt);
+                \end{scope}
+            }
+        \draw (2,0) arc (0:180:2);
+        \draw (4,0)--(4,2) (8,0)--(8,2);
+        \draw[dashed] (4,2)--(6,0)--(8,2);
+        \draw[fill=orange!15] (6,2) ellipse (2 and .55);
+        \fill (6,2) circle (1.3pt);
+    \end{tikzpicture}
+\end{center}
+
+\clearpage
+\begin{LA}{Das Volumen der Kugel}{kugelvolumen}
+    Leiten Sie eine Formel für das Volumen einer Kugel mit Radius \(r\) her.
+    Zeigen Sie zunächst, dass die Halbkugel und der Zylinder ohne Kegel
+    die Voraussetzungen des Prinzips von Cavalieri erfüllen.
+
+    Die obere Zeichnung zeigt die Achsenschnitte beider Körper.
+    Darunter sehen Sie die waagrechten Schnittflächen in der Höhe \(x\).
+
+    \begin{center}
+        \begin{tikzpicture}[kugelbild]
+            % r = 2.5, x = 1.5, r' = 2
+            \foreach \u/\i in {0/1,7/2}{
+                    \begin{scope}[shift={(\u,0)}]
+                        \draw[achse] (0,-.55)--(0,3.4) node[above] {\(s_{\i}\)};
+                        \draw[->] (.32,3.17) arc (35:340:.39 and .19);
+                        \draw (-2.5,0)--(2.5,0);
+                        \fill[cyan!20] (0,0)--(0,1.5)--({2.5-.5*\i},1.5)--cycle;
+                        \draw[thin] (0,1.16) arc (-90:0:.34);
+                        \fill (.14,1.36) circle (1pt);
+                        \node[left] at (0,.8) {\(x\)};
+                    \end{scope}
+                }
+            \draw[hilfe] (0,2.5)--(4.5,2.5) (2,1.5)--(4.5,1.5);
+            \draw (2.5,0) arc (0:180:2.5);
+            \draw[schnittlinie] (-2,1.5)--node[above] {\(r'\)} (0,1.5)--node[above] {\(r'\)} (2,1.5);
+            \draw (0,0)--node[below right] {\(r\)} (2,1.5);
+            \draw (4.5,0)--node[left] {\(r\)} (4.5,2.5)--(7,0)--(9.5,2.5)--(9.5,0);
+            \draw[schnittlinie] (4.5,1.5)--(5.5,1.5) (8.5,1.5)--(9.5,1.5);
+            \draw[thin] (7,1.5)--node[above] {\(x\)} (8.5,1.5);
+            \node[below] at (5.75,0) {\(r\)};
+            \node[below] at (8.25,0) {\(r\)};
+            \foreach \u in {-2,2,4.5,5.5,8.5,9.5}
+            \draw[hilfe,red!60] (\u,1.5)--(\u,-3.2);
+            \draw[schnittlinie,fill=red!5] (0,-3.2) circle (2);
+            \draw[schnittlinie,fill=red!5,even odd rule] (7,-3.2) circle (2.5) (7,-3.2) circle (1.5);
+            \draw (0,-3.2)--node[above] {\(r'\)} ++(-30:2);
+            \draw (7,-3.2)--node[above] {\(x\)} ++(1.5,0)
+            (7,-3.2)--node[below] {\(r\)} ++(-30:2.5);
+            \foreach \u in {0,7} \fill (\u,-3.2) circle (1.3pt);
+        \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[start=1,itemsep=.6em]
+        \item Eine Ebene parallel zum Grundkreis der Halbkugel schneidet
+              im Abstand \(x\) eine Kreisscheibe mit Radius \(r'\) heraus.
+              Berechnen Sie deren Flächeninhalt aus \(r\) und \(x\).
+              \karofeld{2}
+        \item Dieselbe Ebene schneidet aus dem zweiten Körper einen Kreisring
+              heraus. Berechnen Sie dessen Flächeninhalt aus \(r\) und \(x\).
+              Vergleichen Sie das Ergebnis mit jenem aus Aufgabe~1.
+              \karofeld{2}
+              \tcbbreak
+        \item Wenden Sie das Prinzip von Cavalieri an und bestimmen Sie eine
+              Formel für das Kugelvolumen in Abhängigkeit vom Radius \(r\).
+              \karofeld{2}
+        \item Testen Sie Ihre Formel für \(r=3\,\mathrm{cm}\).
+              Wenn Sie \(V=36\pi\,\mathrm{cm}^3\) erhalten, tragen Sie Ihre
+              Formel in den Kasten ein.
+              \karofeld{2}
+    \end{enumerate}
+\end{LA}
+
+\begin{satz}{Kugelvolumen}{kugelvolumen}
+    Eine Kugel mit Radius \(r\) hat das Volumen
+    \[
+        V=\rule{5cm}{.4pt}
+    \]
+\end{satz}
+
+\clearpage
+\subsubsection*{Die Oberfläche der Kugel}
+\begin{minipage}{.35\linewidth}
+    \begin{tikzpicture}[kugelbild]
+        \draw (0,0) circle (2.5);
+        \draw[gray] (-2.5,0) arc (180:360:2.5 and .85);
+        % Ein Ausschnitt der Kugel wird durch ebene Dreiecke angenähert.
+        \foreach \i in {0,...,6}{
+                \coordinate (A\i) at ({30+20*\i}:2.5);
+                \coordinate (B\i) at ({2.4*cos(30+20*\i)},{1.02+.44*sin(30+20*\i)});
+                \draw[gray,thin] (0,0)--(B\i);
+            }
+        \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,5}{
+                \draw[fill=cyan!12] (A\i)--(A\j)--(B\j)--(B\i)--cycle;
+                \draw[fill=cyan!25] (A\i)--(B\j)--(B\i)--cycle;
+            }
+        \draw (B2)--(0,0)--(B3);
+        \fill (0,0) circle (1.5pt) node[below] {\(M\)};
+    \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.62\linewidth}
+    Wir nähern die Kugeloberfläche durch viele kleine ebene Dreiecke an.
+    Dazu wählen wir Punkte auf der Sphäre und verbinden benachbarte Punkte
+    zu einem Netz aus Dreiecken.
+
+    Verbinden wir alle Eckpunkte mit dem Kugelmittelpunkt \(M\), entstehen
+    \(n\) Pyramiden. Ihre Grundflächen bezeichnen wir mit \(G_1,\dots,G_n\),
+    ihre Höhen mit \(h_1,\dots,h_n\).
+\end{minipage}
+
+Für die Summe \(V_n\) der Pyramidenvolumina gilt
+\[
+    V_n=\frac13G_1h_1+\frac13G_2h_2+\dots+\frac13G_nh_n.
+\]
+Je feiner wir die Kugeloberfläche unterteilen, desto näher kommen die
+Pyramidenhöhen dem Radius \(r\). Für kleine Dreiecke gilt deshalb näherungsweise
+\[
+    V_n\approx\frac13 r\,(G_1+G_2+\dots+G_n).
+\]
+Dabei nähert sich \(V_n\) dem Kugelvolumen. Gleichzeitig nähert sich die
+Summe der Grundflächen dem Oberflächeninhalt der Kugel. Im Grenzfall erhalten wir
+\[
+    V_{\text{Kugel}}=\frac13 r\,O_{\text{Kugel}}.
+\]
+Wir setzen die Formel für das Kugelvolumen ein und lösen nach dem
+Oberflächeninhalt auf.
+\[
+    \begin{aligned}
+        \frac43\pi r^3 & =\frac13 r\,O_{\text{Kugel}}
+                       &                              & \bigg|\,\cdot\frac3r \\[4pt]
+        4\pi r^2       & =O_{\text{Kugel}}
+    \end{aligned}
+\]
+\begin{satz}{Oberfläche der Kugel}{kugeloberflaeche}
+    Eine Kugel mit Radius \(r\) hat den Oberflächeninhalt
+    \[
+        O=4\pi r^2.
+    \]
+\end{satz}
+
+\clearpage
+\begin{ueb}{Volumen und Oberfläche der Kugel}{kugel-grundaufgaben}
+    \begin{enumerate}[start=1,itemsep=1.3em]
+        \item \begin{enumerate}[label=\alph*),itemsep=.5em]
+                  \item Eine Kugel hat den Radius \(r=9\,\mathrm{cm}\).
+                        Berechnen Sie \(O\) und \(V\).
+                  \item Eine Halbkugel hat den Durchmesser \(10\,\mathrm{cm}\).
+                        Wie gross sind ihr Volumen und ihre gesamte Oberfläche?
+              \end{enumerate}
+        \item \begin{enumerate}[label=\alph*),itemsep=.5em]
+                  \item Für eine Kugel gilt \(O=4\,\mathrm{m}^2\).
+                        Berechnen Sie \(r\) und \(V\).
+                  \item Das Volumen einer Kugel beträgt \(\frac43\pi\,\mathrm{cm}^3\).
+                        Wie gross sind ihr Radius und ihre Oberfläche?
+                  \item Für das Volumen und den Oberflächeninhalt einer Kugel gilt
+                        \(V:O=4.5\,\mathrm{m}\). Leiten Sie daraus \(r\), \(O\) und \(V\) her.
+                  \item Die Oberfläche einer Kugel misst \(12.57\,\mathrm{dm}^2\).
+                        Wie gross ist ihr Volumen?
+              \end{enumerate}
+        \item Aus \(V=\frac43\pi r^3\) folgt durch Ziehen der dritten Wurzel
+              \[
+                  r=\sqrt[3]{\frac{3V}{4\pi}}.
+              \]
+              \begin{enumerate}[label=\alph*),itemsep=.7em]
+                  \item Vier Bleikugeln, drei mit Radius \(5.7\,\mathrm{cm}\) und
+                        eine mit Radius \(8.4\,\mathrm{cm}\), werden zusammen
+                        eingeschmolzen. Aus der so erhaltenen Bleimenge wird eine
+                        einzige Kugel gegossen. Welchen Radius hat sie?
+                  \item Eine Bleikugel wiegt \(5\,\mathrm{kg}\).
+                        \(1\,\mathrm{cm}^3\) Blei wiegt \(11.35\,\mathrm{g}\).
+                        Berechnen Sie den Radius der Kugel.
+                  \item \textbf{Schwieriger!} Aus \(2\,\mathrm{kg}\) Blei werden
+                        \(42\,067\) gleich grosse Schrotkugeln hergestellt.
+                        Welchen Durchmesser haben diese Schrotkugeln?
+              \end{enumerate}
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\begin{ueb}{Knacknüsse}{kugel-knacknuesse}
+    \begin{enumerate}[start=1,itemsep=.9em]
+        \item \begin{minipage}[t]{.61\linewidth}
+                  In eine Kugel mit Radius \(r=4\,\mathrm{cm}\) ist ein Kegel
+                  eingeschrieben, dessen Höhe doppelt so lang ist wie sein
+                  Grundkreisradius. Wie gross ist die Differenz der Volumina
+                  der beiden Körper?
+              \end{minipage}\hfill
+              \begin{tikzpicture}[kugelbild,baseline=2cm,scale=.85]
+                  \draw (0,0) circle (2);
+                  \draw[->] (.28,2.69) arc (35:330:.34 and .18);
+                  \draw[thick,fill=cyan!12] (0,2)--(-1.6,-1.2)--(1.6,-1.2)--cycle;
+                  \draw[achse] (0,-2.4)--(0,2.8);
+              \end{tikzpicture}\hspace{.5cm}
+
+        \item \begin{minipage}[t]{.61\linewidth}
+                  Vier kongruente Spickkugeln mit Radius \(1\,\mathrm{cm}\)
+                  werden wie im Grundriss aneinandergeklebt. Drei Kugeln liegen
+                  auf dem Tisch. Die vierte legt man in die Vertiefung zwischen
+                  den drei anderen. Wie gross ist der Abstand des höchsten
+                  Punktes der oberen Kugel von der Tischebene?
+              \end{minipage}\hfill
+              \begin{tikzpicture}[kugelbild,baseline=1.85cm]
+                  \foreach \winkel in {90,210,330}{
+                          \shadedraw[ball color=cyan!15] (\winkel:1.1547) circle (1);
+                          \fill (\winkel:1.1547) circle (1pt);
+                      }
+                  \shadedraw[ball color=orange!25] (0,0) circle (1);
+                  \fill (0,0) circle (1pt);
+              \end{tikzpicture}\hspace{.4cm}
+
+        \item Die Erde hat einen Radius von ungefähr \(6370\,\mathrm{km}\).
+              \(N\) und \(S\) bezeichnen Nord- und Südpol. Die Ebene durch
+              den Erdmittelpunkt senkrecht zu \(NS\) schneidet aus der
+              Erdoberfläche den \textbf{Äquator} heraus. Parallele Ebenen
+              schneiden \textbf{Breitenkreise} heraus. Grosskreise durch
+              beide Pole heissen \textbf{Längenkreise}.
+              \begin{center}
+                  \begin{tikzpicture}[kugelbild,font=\footnotesize,scale=.94]
+                      % Orthogonale Projektion mit Blick von schräg oben.
+                      \draw[fill=white] (0,0) circle (2.5);
+                      \draw[achse] (0,-2.95)--(0,3.1);
+                      \draw[hilfe] (2.5,0) arc (0:180:2.5 and 1);
+                      \draw (2.5,0) arc (0:-180:2.5 and 1);
+                      \draw[fill=cyan!12] (0,0)--({2.5*sin(-30)},{-cos(-30)})
+                      arc (-120:-45:2.5 and 1)--cycle;
+                      \foreach \l in {-30,45}{
+                              \draw[thin,domain=-65:90,samples=60,variable=\t]
+                              plot ({2.5*cos(\t)*sin(\l)},{2.2913*sin(\t)-cos(\t)*cos(\l)});
+                          }
+                      \draw (0,1.6202) ellipse (1.7678 and .7071);
+                      \draw[fill=cyan!20] (0,1.6202)--(-.8839,1.0078)
+                      arc (-120:-45:1.7678 and .7071)--cycle;
+                      \draw (0,0)--(1.25,1.1202);
+                      \draw (.55,-.22) arc (-21.8:41.9:.592);
+                      \node at (.81,.19) {\(\varphi\)};
+                      \node at (.12,-.58) {\(\lambda\)};
+                      \foreach \y/\p in {2.2913/N,-2.2913/S}{
+                              \fill (0,\y) circle (1.3pt) node[right] {\(\p\)};
+                          }
+                      \draw[<-] (0,2.9)--(1.3,3.1) node[right] {Rotationsachse};
+                      \draw[<-] (-1.76,1.62)--(-2.7,2) node[left] {Breitenkreis};
+                      \draw[<-] (-2.22,-.46)--(-3,-.8) node[left] {Äquator};
+                      \draw[<-] (-1.25,-.87)--(-2.7,-1.9) node[left] {Nullmeridian};
+                      \fill (-.778,1.254) circle (1.2pt);
+                      \draw[<-,thin] (-.778,1.254)--(-2.8,.65) node[left] {Greenwich};
+                      \node[right] at (2.7,-1.3) {\(\lambda\) geografische Länge};
+                      \node[right] at (2.7,-1.8) {\(\varphi\) geografische Breite};
+                  \end{tikzpicture}
+              \end{center}
+              Welchen Weg legt ein Punkt auf dem Breitenkreis mit nördlicher
+              Breite \(\varphi\) infolge der Erdrotation in einer Woche zurück?
+              Rechnen Sie mit einer Umdrehung pro Tag.
+
+              a) \(\varphi=45^\circ\)\qquad b) \(\varphi=60^\circ\)\qquad
+              c) \(\varphi=0^\circ\) (Äquator)
+
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\begin{ueb}{Wiederholungsaufgaben }{wiederholung-stereometrie}
+    \begin{enumerate}[start=1,itemsep=.65em]
+        \item Ein Quader hat die Kantenlängen \(a=4\,\mathrm{cm}\),
+              \(b=5\,\mathrm{cm}\) und \(c=3\,\mathrm{cm}\). Berechnen Sie \(V\) und \(O\).
+        \item Ein Quader hat die Länge \(18\,\mathrm{cm}\), die Breite
+              \(4.5\,\mathrm{cm}\) und das Volumen \(270\,\mathrm{cm}^3\).
+              Wie gross ist der Inhalt seiner Oberfläche?
+        \item Wie lang sind die Kante und die Raumdiagonale eines Würfels
+              mit \(V=216\,\mathrm{cm}^3\)?
+        \item Ein Würfel hat den Oberflächeninhalt \(726\,\mathrm{cm}^2\).
+              Welches Volumen hat er?
+        \item Die Grundfläche eines geraden Prismas ist ein gleichschenklig
+              rechtwinkliges Dreieck mit Schenkellänge \(6\,\mathrm{cm}\).
+              Sein Volumen misst \(63\,\mathrm{cm}^3\). Wie lang ist die Seitenkante?
+        \item Ein dreikantiger Stab der Länge \(20\,\mathrm{cm}\) hat als
+              Querschnitt ein Dreieck mit den Seitenlängen \(3\,\mathrm{cm}\),
+              \(4\,\mathrm{cm}\) und \(5\,\mathrm{cm}\). Zeichnen Sie das Dreieck
+              und berechnen Sie anschliessend das Volumen und den
+              Oberflächeninhalt des Stabs.
+        \item Ein gerader Kreiszylinder hat die Höhe \(h=8.1\,\mathrm{cm}\)
+              und das Volumen \(916.1\,\mathrm{cm}^3\). Berechnen Sie den Inhalt
+              seiner Oberfläche.
+        \item Ein rechteckiges Blechstück mit Seitenlängen \(4.8\,\mathrm{cm}\)
+              und \(7.6\,\mathrm{cm}\) soll zu einem Zylindermantel gerollt werden.
+              Wie muss man es rollen, damit das Volumen möglichst gross wird?
+        \item Ein Dreieck mit \(a=3.3\,\mathrm{cm}\) und \(h_a=5.8\,\mathrm{cm}\)
+              ist Grundfläche einer Pyramide mit der Höhe \(h=7.2\,\mathrm{cm}\).
+              Wie gross ist ihr Volumen?
+        \item Der Achsenschnitt eines geraden Kreiskegels ist ein gleichschenkliges
+              Dreieck mit der Grundseitenlänge \(14.6\,\mathrm{cm}\) und der Höhe
+              \(8.0\,\mathrm{cm}\). Ermitteln Sie das Volumen des Kegels.
+        \item Ein gerader Kegel hat den Grundkreisradius \(r=12.4\,\mathrm{cm}\)
+              und das Volumen \(1610.2\,\mathrm{cm}^3\).
+              Wie lang sind seine Mantellinien?
+        \item Die Oberfläche einer Kugel misst \(12.57\,\mathrm{cm}^2\).
+              Wie gross ist ihr Radius?
+        \item Welches Volumen in \(\mathrm{dm}^3\) hat eine Kugel mit
+              Durchmesser \(65\,\mathrm{cm}\)?
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\subsubsection*{Lösungen}
+\textbf{Übung \ref{uebng:kugel-grundaufgaben} -- Volumen und Oberfläche der Kugel}
+\begin{enumerate}[start=1]
+    \item \begin{enumerate}[label=\alph*)]
+              \item \(O=324\pi\,\mathrm{cm}^2,\quad V=972\pi\,\mathrm{cm}^3\)
+              \item \(V=\frac{250}{3}\pi\,\mathrm{cm}^3,\quad O=75\pi\,\mathrm{cm}^2\)
+          \end{enumerate}
+    \item \begin{enumerate}[label=\alph*)]
+              \item \(r=\frac{1}{\sqrt{\pi}}\,\mathrm{m},\quad V=\frac{4}{3\sqrt{\pi}}\,\mathrm{m}^3\)
+              \item \(r=1\,\mathrm{cm},\quad O=4\pi\,\mathrm{cm}^2\)
+              \item \(r=13.5\,\mathrm{m},\quad O=729\pi\,\mathrm{m}^2,\quad
+                    V=3280.5\pi\,\mathrm{m}^3\)
+              \item \(V\approx4.19\,\mathrm{dm}^3\)
+          \end{enumerate}
+    \item a) \(r\approx10.47\,\mathrm{cm}\)\qquad
+          b) \(r\approx4.72\,\mathrm{cm}\)\qquad c) \(d\approx2.00\,\mathrm{mm}\)
+\end{enumerate}
+
+\textbf{Übung \ref{uebng:kugel-knacknuesse} -- Knacknüsse}
+\begin{enumerate}[start=1]
+    \item Grundkreisradius des Kegels \(\frac{16}{5}\,\mathrm{cm}\),\quad
+          \(V_{\text{Kugel}}-V_{\text{Kegel}}\approx199.5\,\mathrm{cm}^3\).
+    \item Die Mittelpunkte der vier Kugeln bilden einen regulären Tetraeder.
+          Die gesuchte Höhe beträgt \(\bigl(2+\frac{2\sqrt6}{3}\bigr)\,\mathrm{cm}
+          \approx3.63\,\mathrm{cm}\).
+    \item
+          \begin{enumerate}[label=\alph*)]
+              \item \(\approx198\,108\,\mathrm{km}\) (gleichschenklig rechtwinkliges Dreieck)
+              \item \(\approx140\,084\,\mathrm{km}\) (halbes gleichseitiges Dreieck)
+              \item \(\approx280\,167\,\mathrm{km}\)
+          \end{enumerate}
+\end{enumerate}
+
+\textbf{Übung \ref{uebng:wiederholung-stereometrie} -- Wiederholungsaufgaben I}
+\begin{enumerate}[start=1,nosep]
+    \item \(V=60\,\mathrm{cm}^3,\quad O=94\,\mathrm{cm}^2\)
+    \item \(h=\frac{10}{3}\,\mathrm{cm},\quad O=312\,\mathrm{cm}^2\)
+    \item \(a=6\,\mathrm{cm},\quad d=6\sqrt3\,\mathrm{cm}\approx10.4\,\mathrm{cm}\)
+    \item \(V=1331\,\mathrm{cm}^3\)
+    \item \(h=3.5\,\mathrm{cm}\)
+    \item Rechtwinkliges Dreieck, \(V=120\,\mathrm{cm}^3,\quad O=252\,\mathrm{cm}^2\)
+    \item \(O\approx531.6\,\mathrm{cm}^2\)
+    \item Die längere Seite bildet den Umfang. So erhält man
+          \(V\approx22.1\,\mathrm{cm}^3\) statt \(13.9\,\mathrm{cm}^3\).
+    \item \(V\approx23.0\,\mathrm{cm}^3\)
+    \item \(V\approx446.4\,\mathrm{cm}^3\)
+    \item \(s\approx15.9\,\mathrm{cm}\)
+    \item \(r\approx1.0\,\mathrm{cm}\)
+    \item \(V\approx143.8\,\mathrm{dm}^3\)
+\end{enumerate}
+\endgroup
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsection{Dichte Kugelpackungen}
+\begingroup
+\setlength{\parskip}{.6em}
+\tikzset{
+    packung/.style={semithick,line join=round,font=\small},
+    huelle/.style={draw=blue!70!black,thick},
+    kern/.style={draw=blue!70!black,fill=cyan!30},
+    randteil/.style={draw=blue!70!black,fill=blue!20}
+}
+\newcommand{\murmel}[2]{%
+    \shadedraw[ball color=orange!65,draw=orange!45!black,thin] #1 circle (#2);}
+\newcommand{\kugelreihe}[1]{%
+    \foreach \i in {1,...,#1} {\murmel{({2*\i-2},0)}{1}}
+    \draw[huelle] (0,1)--({2*#1-2},1) arc (90:-90:1)
+    --(0,-1) arc (-90:-270:1)--cycle;}
+\newcommand{\dreierpackung}{%
+    \foreach \p in {(-1,0),(1,0),(0,-1.73205)} {\murmel{\p}{1}}
+    \draw[huelle] (-1,1)--(1,1) arc (90:-30:1)
+    --(.86603,-2.23205) arc (-30:-150:1)
+    --(-1.86603,-.5) arc (210:90:1)--cycle;}
+
+
+
+
+
+
+\subsubsection{Dichteste Packung unendlich vieler Kugeln}
+Wie würden Sie gleich grosse Murmeln in einen Karton legen, damit möglichst
+viele Platz haben? Am Rand des Kartons bleiben je nach Anordnung verschieden
+grosse Lücken. Stellen wir uns deshalb zunächst vor, wir könnten die Packung
+in alle Richtungen unbegrenzt fortsetzen. Welcher Anteil des Raumes lässt
+sich dann mit Kugeln ausfüllen?
+
+\paragraph{Keplers Vermutung}
+Johannes Kepler vermutete 1611, dass man die grösstmögliche Dichte erreicht,
+wenn man die Kugeln in dicht gepackten Schichten stapelt. In jeder Schicht
+berührt jede Kugel sechs Nachbarn. Die Kugeln der nächsten Schicht legen
+wir in die Vertiefungen zwischen jeweils drei Kugeln.
+
+\begin{center}
+    \begin{tikzpicture}[packung]
+        \foreach \x/\n in {0/1,7.5/2}{
+                \begin{scope}[shift={(\x,0)}]
+                    \foreach \j in {0,...,3}{
+                            \foreach \i in {0,...,4}{
+                                    \shadedraw[ball color=cyan!30,draw=cyan!50!black,thin]
+                                    ({1.1*\i+.55*mod(\j,2)},{.95263*\j}) circle (.55);
+                                }
+                        }
+                    \ifnum\n=2
+                        \foreach \j in {0,...,2}{
+                                \foreach \i in {0,...,3}
+                                    {\murmel{({.55+1.1*\i+.55*mod(\j,2)},{.31754+.95263*\j})}{.55}}
+                            }
+                    \fi
+                \end{scope}
+            }
+        \node at (2.475,-1) {Erste Schicht};
+        \node at (9.975,-1) {Zweite Schicht in den Lücken};
+    \end{tikzpicture}
+\end{center}
+
+Bei der dritten Schicht haben wir die Wahl. Liegen ihre Kugeln wieder
+genau über denen der ersten Schicht, entsteht bei regelmässiger Wiederholung
+die \emph{hexagonal dichteste Packung}. Nutzen wir die anderen Lücken und
+wiederholen die Folge von drei Schichten, erhalten wir die
+\emph{kubisch dichteste Packung}. Beide erreichen dieselbe Dichte.
+\[
+    \rho=\frac{\pi}{\sqrt{18}}\approx0.7405
+\]
+Rund \(74\,\%\) des Raumes sind also mit Kugeln gefüllt, die übrigen
+\(26\,\%\) sind Zwischenräume. Schüttet man die Murmeln ungeordnet in den
+Karton, erreicht man typischerweise nur etwa \(65\,\%\).
+
+\paragraph{Der Beweis}
+Es ist verständlicherweise sehr schwierig, Keplers Vermutung zu beweisen. Es gibt nämlich unendlich
+viele Arten, wie man die Kugeln stapeln könnte. Die Vermutung ist erst dann bewiesen, wenn man
+gezeigt hat, dass keine andere Packungsart besser ist. Thomas Hales kündigte
+1998 als erster einen computergestützten Beweis an. Teile der umfangreichen Rechnungen
+liessen sich nur schwer überprüfen. 2015 legten Hales und sein Team einen
+formal überprüften Beweis vor.\footnote{T.~Hales et al.,
+    \href{https://arxiv.org/abs/1501.02155}{\emph{A formal proof of the Kepler conjecture}}.}
+
+\paragraph{Kristalle}
+Beide Schichtfolgen kommen auch in Kristallen vor. Im Kugelmodell stellt
+man die Atome durch gleich grosse Kugeln dar. So lässt sich erkennen,
+wie sich Kristallstrukturen trotz gleicher Packungsdichte unterscheiden.
+
+\clearpage
+\subsubsection{Endliche Kugelpackungen}
+Stellen Sie sich eine elastische Folie vor, die sich straff um einige
+Murmeln legt. Wie müssen wir die Murmeln anordnen, damit die Verpackung
+möglichst wenig Raum beansprucht?
+
+\begin{definition}{Packungsdichte}{packungsdichte}
+    % Ein Körper ist \textbf{konvex}, wenn mit je zwei seiner Punkte auch
+    % die ganze Verbindungsstrecke zum Körper gehört. Der kleinste konvexe
+    % Körper, der alle Kugeln umfasst, heisst \textbf{konvexe Hülle}.
+    % Er bildet unsere Verpackung.
+
+    Die \textbf{Packungsdichte} \(\rho\) gibt an, welcher Anteil des
+    Verpackungsvolumens von den Kugeln ausgefüllt wird.
+    \[
+        \rho=\frac{V_{\text{Kugeln}}}{V_{\text{Packung}}}
+    \]
+\end{definition}
+
+\paragraph{Beste Packung von drei Kugeln}
+Zwei Kugeln schieben wir zusammen, bis sie sich berühren. Bei drei Kugeln
+vergleichen wir zwei Anordnungen. Die blaue Linie zeigt die Verpackung.
+
+\begin{center}
+    \begin{tikzpicture}[packung,scale=.68]
+        \kugelreihe{3}
+        \begin{scope}[shift={(12,.86)}]
+            \dreierpackung
+        \end{scope}
+        \node[align=center] at (2,-2.6) {\textbf{Wurstpackung}\\Mittelpunkte auf einer Geraden};
+        \node[align=center] at (12,-2.6) {\textbf{Dreieckspackung}\\Mittelpunkte im gleichseitigen Dreieck};
+    \end{tikzpicture}
+\end{center}
+
+\begin{ueb}{Drei Kugeln}{packung-drei}
+    \begin{enumerate}[start=1]
+        \item Welche Packung ist Ihrer Einschätzung nach dichter?
+        \item Berechnen Sie die Dichte der Wurstpackung für \(r=1\).
+              Zur Kontrolle gilt \(\rho_{\text{Wurst}}=\frac34\).
+        \item Zerlegen Sie die Dreieckspackung für \(r=1\) in Teilkörper.
+              \par\noindent
+              \begin{minipage}{.62\linewidth}
+                  \begin{enumerate}[label=\alph*),nosep]
+                      \item In der Mitte liegt ein dreiseitiges Prisma.
+                            Berechnen Sie sein Volumen.
+                      \item An den Seitenflächen liegen drei Halbzylinder.
+                            Berechnen Sie deren Volumina.
+                      \item Die übrigen drei Teile bilden zusammen eine Kugel.
+                            Wie gross ist ihr Gesamtvolumen?
+                  \end{enumerate}
+              \end{minipage}\hfill
+              \begin{tikzpicture}[packung,scale=.54,baseline=(current bounding box.center)]
+                  \foreach \i in {0,1}{
+                          \begin{scope}[shift={({4.5*\i},0)}]
+                              \dreierpackung
+                              \draw[kern] (-1,0)--(1,0)--(0,-1.73205)--cycle;
+                              \ifnum\i=1
+                                  \draw[randteil] (-1,0) rectangle (1,1);
+                                  \foreach \s in {-1,1}
+                                  \draw[randteil] (\s,0)--(0,-1.73205)--({.86603*\s},-2.23205)
+                                      --({1.86603*\s},-.5)--cycle;
+                              \fi
+                          \end{scope}
+                      }
+              \end{tikzpicture}
+        \item Berechnen Sie die Dichte der Dreieckspackung. Welche Packung ist dichter?
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\paragraph{Beste Packung von vier Kugeln}
+Legen wir die vierte Kugel in die Vertiefung zwischen drei anderen,
+bilden die Mittelpunkte einen regulären Tetraeder. Wie schneidet diese
+Packung im Vergleich zu einer Reihe und einer ebenen Packung ab?
+\begin{center}\vspace{-.4em}
+    \begin{tikzpicture}[packung]
+        \begin{scope}[scale=.58]
+            \kugelreihe{4}
+        \end{scope}
+        \begin{scope}[shift={(7,0)},scale=.65]
+            \foreach \a in {90,210,330} {\murmel{(\a:1.1547)}{1}}
+                {\murmel{(0,0)}{1}}
+        \end{scope}
+        \begin{scope}[shift={(12.2,0)},scale=.65]
+            \foreach \p in {(-1.5,-.86603),(.5,-.86603),(-.5,.86603),(1.5,.86603)}
+                {\murmel{\p}{1}}
+        \end{scope}
+        \node at (1.74,-1.68) {Wurstpackung};
+        \node at (7,-1.68) {Tetraederpackung};
+        \node at (12.2,-1.68) {Parallelogrammpackung};
+    \end{tikzpicture}
+    \vspace{-.4em}\end{center}
+
+\begin{ueb}{Vier Kugeln}{packung-vier}
+    Rechnen Sie wieder mit dem Kugelradius \(r=1\).
+    \begin{enumerate}[start=1,itemsep=.3em]
+        \item Welche der drei Packungen ist Ihrer Einschätzung nach am dichtesten?
+        \item Berechnen Sie die Packungsdichte der Wurstpackung.
+        \item Berechnen Sie die Packungsdichte der Parallelogrammpackung.
+
+              \emph{Tipp}\quad Gehen Sie wie bei der Dreieckspackung vor.
+              Der mittlere Teil ist ein vierseitiges Prisma. Seine Grundfläche
+              besteht aus zwei gleichseitigen Dreiecken mit einer gemeinsamen Seite.
+        \item Berechnen Sie die Packungsdichte der Tetraederpackung.
+              Bauen Sie dazu die konvexe Hülle schrittweise auf.
+              \begin{center}
+                  \includegraphics[width=\linewidth]{Tetraederpackung.png}\par
+                  \footnotesize
+                  \makebox[.25\linewidth]{1. Tetraeder}%
+                  \makebox[.25\linewidth]{2. Prismen}%
+                  \makebox[.25\linewidth]{3. Zylinderteile}%
+                  \makebox[.25\linewidth]{4. Kugelteile}
+              \end{center}
+              \begin{enumerate}[label=\alph*),nosep]
+                  \item Verbinden Sie die Mittelpunkte der Kugeln. Welches
+                        Volumen hat der entstehende Tetraeder?
+                  \item Auf jeder seiner vier Flächen steht ein dreiseitiges
+                        Prisma der Höhe \(1\). Berechnen Sie das Volumen eines Prismas.
+                  \item Entlang jeder der sechs Kanten liegt ein Teil eines
+                        Zylinders. Sein Querschnitt ist ein Kreissektor mit
+                        Öffnungswinkel \(\alpha=
+                        \approx109.47122^\circ\) \footnote{Der Winkel entspricht dem Winkel zwischen zwei Seitenflächen des Tetraeders. Der genaue Wert ist \(180^\circ-\arccos(\frac13) \)}.
+                        Welchen Anteil am ganzen Zylinder hat dieser Teil?
+                  \item Die vier abgerundeten Ecken ergänzen sich zu einer
+                        ganzen Kugel. Bestimmen Sie nun das Volumen der Verpackung
+                        und die Packungsdichte.
+              \end{enumerate}
+        \item Welche der drei Packungen ist am dichtesten?
+    \end{enumerate}
+\end{ueb}
+
+\clearpage
+\subsubsection*{Lösungen}
+\textbf{Übung \ref{uebng:packung-drei} -- Drei Kugeln}
+\begin{enumerate}[start=1]
+    \item Eigene Vermutung.
+    \item Die drei Kugeln haben zusammen das Volumen \(4\pi\).
+          Die Verpackung besteht aus einem Zylinder der Höhe \(4\) und zwei Halbkugeln.
+          \[
+              V_{\text{Packung}}=4\pi+\frac43\pi=\frac{16}{3}\pi,
+              \qquad \rho_{\text{Wurst}}=\frac34=0.75
+          \]
+    \item \begin{enumerate}[label=\alph*)]
+              \item \(V_{\text{Prisma}}=\sqrt3\cdot2=2\sqrt3\)
+              \item \(V_{\text{Halbzylinder}}=\frac12\pi\cdot2=\pi\) pro Halbzylinder
+              \item \(V_{\text{Kugelteile}}=\frac43\pi\)
+          \end{enumerate}
+    \item \(V_{\text{Packung}}=2\sqrt3+3\pi+\frac43\pi
+          =2\sqrt3+\frac{13}{3}\pi\).
+          Damit ist \(\rho_{\text{Dreieck}}\approx0.7358\).
+          Die Wurstpackung ist dichter.
+\end{enumerate}
+
+\textbf{Übung \ref{uebng:packung-vier} -- Vier Kugeln}
+\begin{enumerate}[start=1]
+    \item Eigene Vermutung.
+    \item \(V_{\text{Kugeln}}=\frac{16}{3}\pi,\quad
+          V_{\text{Packung}}=6\pi+\frac43\pi=\frac{22}{3}\pi,\quad
+          \rho_{\text{Wurst}}=\frac8{11}\approx0.7273\)
+    \item Das Prisma hat das Volumen \(4\sqrt3\). Hinzu kommen vier
+          Halbzylinder und die Kugelteile an den Ecken.
+          \[
+              V_{\text{Packung}}=4\sqrt3+4\pi+\frac43\pi,
+              \qquad \rho_{\text{Parallelogramm}}\approx0.7075
+          \]
+    \item \begin{enumerate}[label=\alph*)]
+              \item \(V_{\text{Tetraeder}}=\frac{\sqrt2}{12}\cdot2^3
+                    =\frac{2\sqrt2}{3}\)
+              \item \(V_{\text{Prisma}}=\sqrt3\cdot1=\sqrt3\) pro Prisma
+              \item \(V_{\text{Zylinderteil}}=\frac{\alpha}{360^\circ}\cdot2\pi\)
+                    pro Kante
+              \item \(V_{\text{Packung}}=\frac{2\sqrt2}{3}+4\sqrt3+
+                    6\cdot\frac{\alpha}{360^\circ}\cdot2\pi+\frac43\pi,\quad
+                    \rho_{\text{Tetraeder}}\approx0.7123\)
+          \end{enumerate}
+    \item Die Wurstpackung ist auch bei vier Kugeln am dichtesten.
+          Unter den beiden anderen Packungen schneidet die Tetraederpackung besser ab.
+\end{enumerate}
+
+\clearpage
+\subsubsection{Mehr Kugeln und offene Fragen}
+Bei drei und vier Kugeln ist die Wurstpackung ideal. Bleibt das so,
+wenn wir immer mehr Kugeln hinzufügen?
+
+\begin{center}
+    \begin{tikzpicture}[packung,scale=.68]
+        \kugelreihe{8}
+        \draw[<->,>=Stealth] (0,-1.45)--node[below] {\(2(n-1)r\)} (14,-1.45);
+        \foreach \x in {0,14} \draw[thin,dashed] (\x,0)--(\x,-1.6);
+        \draw[thick] (0,0)--node[above] {\(r\)} (-1,0);
+    \end{tikzpicture}
+\end{center}
+
+Der zylindrische Teil der Verpackung hat bei \(n\) Kugeln die Länge
+\(2(n-1)r\). Die beiden Enden bilden zusammen eine Kugel. Damit gilt
+\[
+    \rho_{\text{Wurst}}
+    =\frac{n\cdot\frac43\pi r^3}
+    {2(n-1)r\cdot\pi r^2+\frac43\pi r^3}
+    =\frac{2n}{3n-1}.
+\]
+\begin{center}
+    \begin{tabular}{lrrrrrr}
+        \hline
+        Anzahl Kugeln \(n\)      & 2    & 3    & 4    & 8    & 20   & 56   \\
+        \hline
+        Packungsdichte in \(\%\) & 80.0 & 75.0 & 72.7 & 69.6 & 67.8 & 67.1 \\
+        \hline
+    \end{tabular}
+\end{center}
+
+Für grosse \(n\) nähert sich die Dichte der Wurstpackung dem Wert
+\(\frac23\approx0.6667\). Bei einem grossen Stapel aus dicht gepackten
+Schichten fällt der Anteil der Lücken am Rand immer weniger ins Gewicht.
+Seine Dichte nähert sich dem Wert \(0.7405\) aus Keplers Problem.
+Irgendwann muss also eine räumliche Packung die gerade Reihe übertreffen.
+
+\paragraph{Die Wurstkatastrophe}
+Der überraschende Wechsel von einer geraden Reihe zu einer räumlichen
+Packung heisst \emph{Wurstkatastrophe}. Bereits 1992 kannte man für
+\(n\geq56\) mit Ausnahme von \(57,58,63,64\) Anordnungen, die dichter
+als die Wurstpackung sind. Für \(n\leq55\) vermutete man, dass die
+Wurstpackung immer optimal ist.
+
+\textbf{Was bedeutet eine Ausnahme?} Dass für eine bestimmte Anzahl
+Kugeln keine bessere Packung bekannt ist, beweist noch nicht, dass die
+Wurstpackung optimal ist. Später fand man auch für \(58\) und \(64\)
+Kugeln dichtere Anordnungen.\footnote{Vgl.
+    \href{https://arxiv.org/abs/2306.13377}{\emph{A colloidal viewpoint on the finite sphere packing problem}}.}
+
+\paragraph{Höhere Dimensionen}
+Auch im vierdimensionalen Raum gibt es eine Wurstkatastrophe. Schon
+1992 konnte man zeigen, dass für jede Anzahl \(n\geq375\,370\) eine
+dichtere Packung als die Wurstpackung existiert.
+
+Für Dimensionen ab fünf vermutete László Fejes Tóth, dass die gerade
+Reihe bei jeder endlichen Kugelzahl optimal ist. Lange war dies nur
+für hohe Dimensionen bewiesen, unter anderem für alle Dimensionen ab 42.
+Im Dezember 2026 legte Rory Stolzenberg einen Vorabdruck mit einem
+formal überprüften Beweis für alle Dimensionen ab fünf vor.\footnote{R.~Stolzenberg,
+    \href{https://arxiv.org/abs/2612.12173}{\emph{The sausage conjecture in dimensions five and higher}}.}
+\endgroup
