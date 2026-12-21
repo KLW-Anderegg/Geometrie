@@ -1103,88 +1103,6 @@ Neben dem Ähnlichkeitssatz WW gibt es weitere Kriterien für die Ähnlichkeit v
                   \end{tikzpicture}
               \end{minipage}
 
-    \end{enumerate}
-\end{ueb}
-
-\clearpage
-\begin{bsp}{Die Winkelhalbierende im Dreieck}{winkelhalbierende}
-    Die Winkelhalbierende \(w_\gamma\) schneidet die Seite \(AB\) im Punkt \(S\).
-
-    Beweisen Sie: Die Winkelhalbierdende schneidet die gegenüberliegende Seite im Verhältnis der anliegenden Seiten. Also
-    \[\overline{SA}:\overline{SB}=b:a \]
-    \emph{Tipp.}Die Parallele
-    zu \(BC\) schneidet die verlängerte Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
-
-    % \begin{minipage}[t]{.58\linewidth}
-    % \karofeld{5}
-    % \begin{enumerate}[label=(\alph*),leftmargin=*,ref=\alph*]
-    %     \item Beweisen Sie, dass
-    %           \(\overline{SA}:\overline{SB}=b:a\) gilt.
-
-    %           \emph{Tipp.} Zeichnen Sie durch \(A\) die Parallele
-    %           zu \(BC\). Sie schneidet die verlängerte
-    %           Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
-    %     \item Formulieren Sie das Ergebnis als Satz über die
-    %           Winkelhalbierende im Dreieck.
-    %     % \end{enumerate}
-    % \end{minipage}\hfill
-    % \begin{minipage}[t]{.4\linewidth}
-    \vspace{-\baselineskip}\centering
-    \begin{tikzpicture}[font=\small,scale=.94]
-        \coordinate (A) at (0,0);
-        \coordinate (B) at (4.8,0);
-        \coordinate (C) at (3,2.4);
-        \coordinate (D) at ({.6*sqrt(14.76)},{-.8*sqrt(14.76)});
-        \coordinate (S) at ({4.8*sqrt(14.76)/(sqrt(14.76)+3)},0);
-        \draw (A)--(B)--node[right] {\(a\)} (C)--node[above left] {\(b\)} cycle;
-        \draw[gray,dashed] (-.36,.48)--(D);
-        \draw (C) ++(-141.34:1) arc (-141.34:-53.13:1);
-        \foreach \winkel in {-119.29,-75.18}{
-                \path (C) ++(\winkel:.68) node {\(\frac{\gamma}{2}\)};
-            }
-        \draw[blue!65!black] (C)--(S);
-        \draw[blue!65!black,dashed] (S)--(D) node[below left] {\(w_\gamma\)};
-        \foreach \P/\pos in {A/left,B/right,C/above,S/below right,D/right}{
-                \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
-            }
-    \end{tikzpicture}
-    % \end{minipage}
-    \karofeld{10}
-\end{bsp}
-\clearpage
-\begin{ueb}{Weitere Aufgaben zur Ähnlichkeit}{weitere-aufgaben-aehnlichkeit}
-    \begin{enumerate}[start=7,itemsep=4mm]
-        \item Verwenden Sie für diese Aufgaben den Satz aus \Cref{bsp:winkelhalbierende}.
-              \begin{enumerate}
-                  \item Im rechtwinkligen Dreieck \(ABC\) mit
-                        \(\gamma=90^\circ\) schneidet die Winkelhalbierende \(w_\gamma\)
-                        die Hypotenuse \(AB\) im Punkt \(S\). Es gilt
-                        \(\overline{AS}=6\,\mathrm{cm}\) und \(\overline{BS}=4.5\,\mathrm{cm}\).
-                        Wie gross ist der Flächeninhalt des Dreiecks?
-
-                  \item \begin{minipage}[t]{.45\linewidth}
-                            Wie gross ist der Umkreisradius des rechtwinkligen Dreiecks
-                            \(PQR\)? Die Winkelhalbierende \(w_\alpha\) schneidet \(QR\) in \(S\).
-                        \end{minipage}\hfill
-                        \begin{minipage}[t]{.53\linewidth}
-                            \vspace{-\baselineskip}\centering
-                            \begin{tikzpicture}[scale=1.12,font=\small]
-                                \coordinate (P) at (0,0);
-                                \coordinate (Q) at (5,0);
-                                \coordinate (R) at (1.8,2.4);
-                                \coordinate (S) at (3,1.5);
-                                \draw (P)--(R)--node[above,sloped] {\(12\,\mathrm{cm}\)} (S)
-                                --node[above,sloped] {\(20\,\mathrm{cm}\)} (Q)--cycle;
-                                \pic[rotate=-126.87] at (R) {recht};
-                                \draw (P) ++(.65,0) arc (0:53.13:.65);
-                                \draw[blue!65!black] (P)--(3.85,1.925) node[right] {\(w_\alpha\)};
-                                \foreach \P/\pos in {P/below,Q/below,R/above,S/below}{
-                                        \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
-                                    }
-                            \end{tikzpicture}
-                        \end{minipage}
-              \end{enumerate}
-
         \item \begin{minipage}[t]{.46\linewidth}
                   \textbf{Challenge}\quad Der Halbkreis über \(AB\) hat den Radius \(22.5\,\mathrm{cm}\).
                   Es gilt \(\overline{AC}=36\,\mathrm{cm}\) und
@@ -1211,8 +1129,6 @@ Neben dem Ähnlichkeitssatz WW gibt es weitere Kriterien für die Ähnlichkeit v
               \end{minipage}
     \end{enumerate}
 \end{ueb}
-\endgroup
-
 \clearpage
 \subsubsection*{Lösungen}
 \begin{enumerate}
@@ -1229,9 +1145,327 @@ Neben dem Ähnlichkeitssatz WW gibt es weitere Kriterien für die Ähnlichkeit v
     \item \(\overline{AE}=\sqrt{\frac32}\cdot\sqrt{a^2+b^2}\)
     \item \(h_c=8.25\,\mathrm{cm}\)
     \item \(A=44\,\mathrm{cm}^2\)
-    \item \begin{enumerate}
-              \item \(A=26.46\,\mathrm{cm}^2\)
-              \item \(r=20\,\mathrm{cm}\)
-          \end{enumerate}
     \item \(A=103.68\,\mathrm{cm}^2\)
 \end{enumerate}
+
+\clearpage
+
+\subsubsection*{Spezielle Verhältnisse im Dreieck}
+
+\begin{satz}[sidebyside,righthand width=6cm]{Der Schwerpunkt im Dreieck}{schwerpunkt}
+    Der Schwerpunkt \(S\) teilt jede Schwerlinie im Verhältnis \(2:1\),
+    vom Eckpunkt aus gemessen.
+
+    Ist \(M_c\) der Mittelpunkt von \(AB\), so gilt
+    \[
+        \overline{CS}:\overline{SM_c}=2:1.
+    \]
+    \tcblower
+    \centering
+    \begin{tikzpicture}[font=\small]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (4.8,0);
+        \coordinate (C) at (1.6,3);
+        \coordinate (Ma) at (barycentric cs:B=1,C=1);
+        \coordinate (Mb) at (barycentric cs:A=1,C=1);
+        \coordinate (Mc) at (barycentric cs:A=1,B=1);
+        \coordinate (S) at (barycentric cs:A=1,B=1,C=1);
+        \draw (A)--(B)--(C)--cycle;
+        \draw[gray] (A)--(Ma) (B)--(Mb);
+        \draw[blue!65!black,very thick] (C)--(S);
+        \draw[orange!80!black,very thick] (S)--(Mc);
+        \foreach \P/\name/\pos in {A/A/below left,B/B/below right,C/C/above,
+                Ma/M_a/above right,Mb/M_b/above left,Mc/M_c/below,S/S/above right}{
+                \fill (\P) circle (1.4pt) node[\pos] {\(\name\)};
+            }
+    \end{tikzpicture}
+\end{satz}
+
+\textbf{Beweis}\par
+\begin{minipage}[t]{.59\linewidth}
+    \vspace{0pt}
+    \karofeld{8}
+\end{minipage}\hfill
+\begin{minipage}[t]{.39\linewidth}
+    \vspace{0pt}
+    \centering
+    \begin{tikzpicture}[font=\small]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (4.8,0);
+        \coordinate (C) at (1.6,3);
+        \coordinate (Mb) at (barycentric cs:A=1,C=1);
+        \coordinate (Mc) at (barycentric cs:A=1,B=1);
+        \coordinate (S) at (barycentric cs:A=1,B=1,C=1);
+        \draw (A)--(B)--(C)--cycle;
+        \draw[gray] (B)--(Mb);
+        \draw[teal!75!black,thick] (Mb)--(Mc);
+        \draw[blue!65!black,very thick] (C)--(S);
+        \draw[orange!80!black,very thick] (S)--(Mc);
+        \foreach \P/\name/\pos in {A/A/below left,B/B/below right,C/C/above,
+                Mb/M_b/above left,Mc/M_c/below,S/S/above right}{
+                \fill (\P) circle (1.4pt) node[\pos] {\(\name\)};
+            }
+    \end{tikzpicture}
+\end{minipage}
+
+\clearpage
+\begin{satz}[sidebyside,righthand width=6cm]{Die Winkelhalbierende im Dreieck}{winkelhalbierende}
+    Die Winkelhalbierende teilt die gegenüberliegende Seite im Verhältnis
+    der Längen der anliegenden Seiten.
+
+    Schneidet \(w_\gamma\) die Seite \(AB\) in \(W\), so gilt
+    \[
+        \overline{WA}:\overline{WB}=b:a.
+    \]
+    \tcblower
+    \centering
+    \begin{tikzpicture}[font=\small,scale=.94]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (4.8,0);
+        \coordinate (C) at (3,2.4);
+        \coordinate (W) at ({4.8*sqrt(14.76)/(sqrt(14.76)+3)},0);
+        \draw (A)--(B)--node[right] {\(a\)} (C)--node[above left] {\(b\)} cycle;
+        \draw (C) ++(-141.34:1) arc (-141.34:-53.13:1);
+        \foreach \winkel in {-119.29,-75.18}{
+                \path (C) ++(\winkel:.68) node {\(\frac{\gamma}{2}\)};
+            }
+        \draw[blue!65!black] (C)--node[left] {\(w_\gamma\)} (W);
+        \foreach \P/\pos in {A/left,B/right,C/above,W/below right}{
+                \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
+            }
+    \end{tikzpicture}
+\end{satz}
+
+\textbf{Beweis}\quad Die Parallele zu \(BC\) durch \(A\) schneidet die
+verlängerte Winkelhalbierende in \(D\). Welche Dreiecke sind ähnlich?
+
+\begin{minipage}{.61\linewidth}
+    \karofeld{8}
+\end{minipage}\hfill
+\begin{minipage}{.37\linewidth}
+    \centering
+    \begin{tikzpicture}[font=\small,scale=.94]
+        \coordinate (A) at (0,0);
+        \coordinate (B) at (4.8,0);
+        \coordinate (C) at (3,2.4);
+        \coordinate (D) at ({.6*sqrt(14.76)},{-.8*sqrt(14.76)});
+        \coordinate (W) at ({4.8*sqrt(14.76)/(sqrt(14.76)+3)},0);
+        \draw (A)--(B)--node[right] {\(a\)} (C)--node[above left] {\(b\)} cycle;
+        \draw[gray,dashed] (-.36,.48)--(D);
+        \draw (C) ++(-141.34:1) arc (-141.34:-53.13:1);
+        \foreach \winkel in {-119.29,-75.18}{
+                \path (C) ++(\winkel:.68) node {\(\frac{\gamma}{2}\)};
+            }
+        \draw[blue!65!black] (C)--(W);
+        \draw[blue!65!black,dashed] (W)--(D) node[below left] {\(w_\gamma\)};
+        \foreach \P/\pos in {A/left,B/right,C/above,W/below right,D/right}{
+                \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
+            }
+    \end{tikzpicture}
+\end{minipage}
+
+\clearpage
+\begin{ueb}{Verhältnisse im Dreieck}{weitere-aufgaben-aehnlichkeit}
+    % Verwenden Sie für die Aufgaben 1 und 2 \Cref{satz:winkelhalbierende}.
+    \begin{enumerate}
+        \item \begin{minipage}[t]{.54\linewidth}
+                  Im Dreieck \(ABC\) ist \(S\) der Schwerpunkt. Die Parallele
+                  zu \(AB\) durch \(S\) schneidet \(AC\) in \(P\) und \(BC\) in \(Q\).
+                  Es gilt \(\overline{AB}=18\,\mathrm{cm}\) und
+                  \(A_{ABC}=81\,\mathrm{cm}^2\).
+
+                  Berechnen Sie den Flächeninhalt des Trapezes \(ABQP\).
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.44\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[scale=.29,font=\small]
+                      \coordinate (A) at (0,0);
+                      \coordinate (B) at (18,0);
+                      \coordinate (C) at (6,9);
+                      \coordinate (S) at (barycentric cs:A=1,B=1,C=1);
+                      \coordinate (P) at (barycentric cs:A=2,C=1);
+                      \coordinate (Q) at (barycentric cs:B=2,C=1);
+                      \fill[blue!12] (A)--(B)--(Q)--(P)--cycle;
+                      \draw (A)--(B)--(C)--cycle;
+                      \draw[blue!65!black,thick] (P)--(Q);
+                      \foreach \V/\pos in {A/below,B/below,C/above,P/left,Q/right}{
+                              \fill (\V) circle (1.4pt) node[\pos] {\(\V\)};
+                          }
+                      \node[circle,draw,thick,fill=white,inner sep=0pt,
+                          minimum size=2pt,label=above:\(S\)] at (S) {};
+                  \end{tikzpicture}
+              \end{minipage}
+        \item Im rechtwinkligen Dreieck \(ABC\) mit
+              \(\gamma=90^\circ\) schneidet die Winkelhalbierende \(w_\gamma\)
+              die Hypotenuse \(AB\) im Punkt \(S\). Es gilt
+              \(\overline{AS}=6\,\mathrm{cm}\) und \(\overline{BS}=4.5\,\mathrm{cm}\).
+              Wie gross ist der Flächeninhalt des Dreiecks?
+
+        \item \begin{minipage}[t]{.45\linewidth}
+                  Wie gross ist der Umkreisradius des rechtwinkligen Dreiecks
+                  \(PQR\)? Die Winkelhalbierende \(w_\alpha\) schneidet \(QR\) in \(S\).
+              \end{minipage}\hfill
+              \begin{minipage}[t]{.53\linewidth}
+                  \vspace{-\baselineskip}\centering
+                  \begin{tikzpicture}[scale=1.12,font=\small]
+                      \coordinate (P) at (0,0);
+                      \coordinate (Q) at (5,0);
+                      \coordinate (R) at (1.8,2.4);
+                      \coordinate (S) at (3,1.5);
+                      \draw (P)--(R)--node[above,sloped] {\(12\,\mathrm{cm}\)} (S)
+                      --node[above,sloped] {\(20\,\mathrm{cm}\)} (Q)--cycle;
+                      \pic[rotate=-126.87] at (R) {recht};
+                      \draw (P) ++(.65,0) arc (0:53.13:.65);
+                      \draw[blue!65!black] (P)--(3.85,1.925) node[right] {\(w_\alpha\)};
+                      \foreach \P/\pos in {P/below,Q/below,R/above,S/below}{
+                              \fill (\P) circle (1.3pt) node[\pos] {\(\P\)};
+                          }
+                  \end{tikzpicture}
+              \end{minipage}
+
+    \end{enumerate}
+\end{ueb}
+\endgroup
+
+\clearpage
+\subsubsection*{Lösungen}
+\begin{enumerate}
+    \item \(A_{ABQP}=45\,\mathrm{cm}^2\)
+    \item \(A=26.46\,\mathrm{cm}^2\)
+    \item \(r=20\,\mathrm{cm}\)
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+\subsection{Ähnlichkeit im rechtwinkligen Dreieck}
+
+\subsubsection{Lernaufgaben}
+\begingroup
+% Gemeinsame Skizze der beiden Lernaufgaben. CD ist die Höhe auf AB.
+\newcommand{\euklidDreieck}{%
+    \begin{tikzpicture}[font=\small,line join=round]
+        \coordinate (A) at (0,0);
+        \coordinate (D) at (3.6,0);
+        \coordinate (B) at (5.2,0);
+        \coordinate (C) at (3.6,2.4);
+        \fill[orange!8] (A)--(B)--(C)--cycle;
+        \foreach \P/\start/\ende in {A/0/33.69,B/123.69/180,C/213.69/303.69,D/0/90}{
+                \begin{scope}[shift={(\P)}]
+                    \filldraw[fill=green!10,draw=green!45!black]
+                    (0,0)--(\start:.54) arc (\start:\ende:.54)--cycle;
+                \end{scope}
+            }
+        \fill[green!35!black] (C) ++(240:.34) circle (.9pt)
+        (D) ++(45:.31) circle (.9pt);
+        \path (A) ++(16.845:.82) node {\(\alpha\)}
+        (B) ++(151.845:.34) node[font=\scriptsize] {\(\beta\)};
+        \draw[thick,orange!80!black] (A)--node[above left] {\(b\)} (C)
+        --node[above right] {\(a\)} (B);
+        \draw (A)--node[above] {\(q\)} (D)--node[above] {\(p\)} (B);
+        \draw (C)--node[left] {\(h\)} (D);
+        \path (A)--node[below] {\(c\)} (B);
+        \foreach \P/\pos in {A/left,B/right,C/above,D/below}{
+                \fill (\P) circle (1.4pt) node[\pos] {\(\P\)};
+            }
+    \end{tikzpicture}%
+}
+
+\begin{LA}{Der Kathetensatz von Euklid}{kathetensatz}
+    \begin{minipage}{.46\linewidth}
+        Betrachten Sie das rechtwinklige Dreieck in der Skizze rechts.
+        \begin{enumerate}
+            \item Begründen Sie, weshalb die Dreiecke \(ABC\) und \(BDC\)
+                  ähnlich sind.
+        \end{enumerate}
+        \karofeld{3.2}
+    \end{minipage}\hfill
+    \begin{minipage}{.52\linewidth}
+        \vspace*{1.8cm}
+        \euklidDreieck
+        \par\vspace*{1.6cm}
+    \end{minipage}
+
+    \begin{enumerate}[start=2]
+        \item Es sei \(a=4\,\mathrm{cm}\) und \(c=16\,\mathrm{cm}\).
+              Berechnen Sie mithilfe der Ähnlichkeit die Länge \(p\).
+              \karofeld{3.2}
+        \item Geben Sie eine Formel an, mit der Sie \(p\) allgemein aus
+              \(a\) und \(c\) berechnen können.
+              \karofeld{2.4}
+        \item Multiplizieren Sie beide Seiten der Gleichung aus Aufgabe 3
+              mit \(c\). So erhalten Sie den \emph{Kathetensatz von Euklid}.
+
+              Beide Seiten der neuen Gleichung lassen sich als Flächeninhalte
+              deuten. Welche Figuren haben demnach denselben Flächeninhalt?
+              Zeichnen Sie die entsprechenden Figuren in die Skizze oben ein.
+    \end{enumerate}
+\end{LA}
+
+\clearpage
+\begin{LA}{Der Höhensatz von Euklid}{hoehensatz}
+    \begin{minipage}{.55\linewidth}
+        Betrachten Sie das rechtwinklige Dreieck in der Skizze rechts.
+        \begin{enumerate}
+            \item Begründen Sie, weshalb die Teildreiecke \(ADC\) und \(BDC\)
+                  ähnlich sind.
+
+                  \emph{Tipp.} Verwenden Sie die Winkelsumme im Dreieck.
+        \end{enumerate}
+    \end{minipage}\hfill
+    \begin{minipage}{.43\linewidth}
+        \centering\euklidDreieck
+    \end{minipage}
+    \karofeld{2.4}
+
+    \begin{enumerate}[start=2]
+        \item Es sei \(p=3\,\mathrm{cm}\) und \(h=6\,\mathrm{cm}\).
+              Berechnen Sie mithilfe der Ähnlichkeit die Länge \(q\).
+              \karofeld{2.4}
+        \item Geben Sie eine Formel an, mit der Sie \(q\) allgemein aus
+              \(p\) und \(h\) berechnen können.
+              \karofeld{1.6}
+        \item Multiplizieren Sie beide Seiten der Gleichung aus Aufgabe 3
+              mit \(p\). So erhalten Sie den \emph{Höhensatz von Euklid}.
+
+              Beide Seiten der neuen Gleichung lassen sich als Flächeninhalte
+              deuten. Welche Figuren haben demnach denselben Flächeninhalt?
+              Zeichnen Sie die entsprechenden Figuren in die untere Skizze ein.
+    \end{enumerate}
+    {\centering\euklidDreieck\par}
+    \vspace{1.8cm}
+
+    \textbf{Zusatz}\quad Beweisen Sie den Satz von Pythagoras mit dem
+    Kathetensatzes aus Lernaufgabe~\ref*{LA:kathetensatz}.
+\end{LA}
+\endgroup
